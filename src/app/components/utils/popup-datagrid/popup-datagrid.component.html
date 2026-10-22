@@ -20,10 +20,15 @@
     </div>
 
     <!-- DataGrid Container (Shown when loaded) -->
-    <div *ngIf="!isLoading" class="grid-content-area">
+    <div
+      *ngIf="!isLoading"
+      class="grid-content-area"
+      [class.summary-hidden]="!isSummaryVisible"
+    >
       <dx-data-grid
         #dataGrid
         class="custom-image-styled-grid"
+        [class.summary-hidden]="!isSummaryVisible"
         [dataSource]="normalizedDataSource"
         [columns]="computedColumns"
         [filterValue]="filterValue"
@@ -42,13 +47,6 @@
         <!-- DataGrid Native Toolbar Items (Eliminates duplicate toolbars) -->
         <dxo-toolbar>
           <!-- Active Filter Badge (Left) -->
-          <!-- <dxi-item location="before" [visible]="!!(filterValue && filterValue.length > 0)">
-            <div *dxTemplate>
-              <span class="active-filter-badge">
-                Filtered
-              </span>
-            </div>
-          </dxi-item> -->
 
           <!-- 1. Filter Toggle Button (Header Filter & Filter Row) -->
           <dxi-item location="after">
@@ -65,19 +63,7 @@
             </div>
           </dxi-item>
 
-          <!-- 2. Refresh Button -->
-          <!-- <dxi-item location="after">
-            <div *dxTemplate>
-              <button
-                type="button"
-                class="circle-action-btn"
-                title="Refresh Data"
-                (click)="refreshGrid()"
-              >
-                <i class="dx-icon-refresh"></i>
-              </button>
-            </div>
-          </dxi-item> -->
+          
 
           <!-- 3. Column Chooser Button -->
           <dxi-item location="after">
@@ -162,7 +148,7 @@
         <dxo-column-chooser [enabled]="true" mode="select" [height]="450" [width]="300"></dxo-column-chooser>
 
         <!-- Summary Row with Explicit Items -->
-        <dxo-summary *ngIf="isSummaryVisible">
+        <dxo-summary>
           <dxi-total-item
             *ngFor="let item of computedSummaryItems"
             [column]="item.column"
@@ -175,7 +161,7 @@
         <!-- Export -->
         <dxo-export
           [enabled]="true"
-          [formats]="['xlsx', 'pdf']"
+          [formats]="['xlsx']"
           [allowExportSelectedData]="false"
         ></dxo-export>
       </dx-data-grid>

@@ -27,6 +27,19 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+
+  &.summary-hidden {
+    ::ng-deep .dx-datagrid-total-footer {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+    }
+  }
 }
 
 /* Custom Grid Styling with Light & Dark Theme Support */
@@ -34,6 +47,19 @@
   height: 100%;
   width: 100%;
   flex: 1 1 auto;
+
+  &.summary-hidden {
+    ::ng-deep .dx-datagrid-total-footer {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+    }
+  }
 
   ::ng-deep {
     /* DataGrid Toolbar Styling */
@@ -133,6 +159,16 @@
       vertical-align: middle !important;
       padding: 10px 12px !important;
       border-right: 1px solid #cbd5e1 !important;
+      max-width: 180px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+
+      .dx-datagrid-text-content {
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
 
       .dx-column-indicators {
         color: #64748b;
@@ -146,6 +182,7 @@
       td {
         padding: 4px 6px !important;
         background-color: #f8fafc !important;
+        max-width: 180px !important;
       }
 
       .dx-texteditor.dx-editor-outlined {
@@ -160,6 +197,10 @@
       color: #334155 !important;
       padding: 9px 12px !important;
       border-bottom: 1px solid #f1f5f9 !important;
+      max-width: 180px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
     }
 
     .dx-row-alt > td {
@@ -199,6 +240,10 @@
         padding: 8px 12px !important;
         vertical-align: middle !important;
         line-height: normal !important;
+        max-width: 180px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
       }
     }
 
@@ -207,6 +252,19 @@
       font-weight: 700 !important;
       font-size: 13px !important;
       line-height: normal !important;
+    }
+
+    /* Summary hidden override rule */
+    &.summary-hidden .dx-datagrid-total-footer,
+    .summary-hidden .dx-datagrid-total-footer {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      margin: 0 !important;
+      overflow: hidden !important;
     }
 
     /* Pager */
