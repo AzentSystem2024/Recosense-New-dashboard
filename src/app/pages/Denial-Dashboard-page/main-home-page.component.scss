@@ -1,0 +1,270 @@
+.view-wrapper {
+  margin: 0px;
+  padding: 0px;
+  height: 90vh;
+  border-radius: 8px;
+  // background-color: var(--base-bg);
+}
+
+.mainDiv {
+  background-color: var(--base-bg);
+  border-radius: 8px;
+  padding: 0px;
+  margin: 5px;
+  border: 1px dotted var(--border-color);
+}
+.toggle-button {
+  width: 150px;
+  height: 15px;
+}
+.container {
+  width: 100%;
+  padding: 0px;
+}
+
+.graph-scroll-container {
+  max-height: auto;
+  padding: 0px;
+  margin: 0px;
+  margin-bottom: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 8px;
+}
+
+.graphContainer {
+  padding: 5px;
+  margin: 0px;
+  border-radius: 8px;
+}
+.col-md-2 {
+  flex: 0 0 auto;
+  width: 13.7%;
+  padding-left: 10px;
+}
+.col-1 {
+  padding: 0 0.5%;
+  width: auto;
+}
+.col-2 {
+  flex: 0 0 auto;
+  width: 16.66666667%;
+  padding: 0 0.5%;
+  // padding: 0 5px;
+}
+.col-4 {
+  padding: 0 0.5%;
+}
+.col-3 {
+  padding: 0 0.5%;
+}
+.col-12 {
+  padding: 0 0.5%;
+}
+.ChartContent {
+  flex: 1;
+  padding-bottom: 10px;
+  overflow: hidden;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  text-align: center;
+  margin: 0px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--base-bg);
+  border: 1px solid var(--border-color);
+}
+
+.iconBackground {
+  background-color: rgba(245, 222, 179, 0.413);
+  opacity: 100;
+  border-radius: 50%;
+  color: white;
+}
+.stat-cards-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+  }
+}
+
+.stat-card {
+  flex: 1 1 0px;
+  min-width: 135px;
+  border-radius: 8px;
+  border: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  .card-body {
+    padding: 7px 10px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+
+  .icon-circle {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+
+    i {
+      font-size: 11px;
+      color: #ffffff;
+      line-height: 1;
+    }
+  }
+
+  .card-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-value-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+  }
+
+  .card-value {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+
+  .percentage-badge {
+    background-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+  }
+}
+
+.claimedCard {
+  background-color: #1e56e0 !important;
+}
+
+.RemittedCard {
+  background-color: #d48806 !important;
+}
+
+.paidCard {
+  background-color: #009e60 !important;
+}
+
+.deniedCard {
+  background-color: #dc2626 !important;
+}
+
+.balanceCard {
+  background-color: #cf6838 !important;
+}
+
+.remittancePrcntCard {
+  background-color: #b80036 !important;
+}
+
+.paidPrcntCard {
+  background: linear-gradient(135deg, #8a1846 0%, #4e1234 100%) !important;
+}
+
+.rejectionPrcntCard {
+  background: linear-gradient(135deg, #8a1846 0%, #4e1234 100%) !important;
+}
+
+.iconBackground {
+  padding: 10px;
+}
+.card-text {
+  font-weight: bold;
+  font-size: large;
+}
+.percentage {
+  padding: 2px;
+  width: 50px;
+  border-radius: 15px;
+  background-color: rgba(245, 245, 220, 0.333);
+}
+.graphTitle {
+  font-size: large;
+  font-style: italic;
+}
+.datagridContent {
+  width: 50%;
+}
+
+.row.mt-1.ms-1.me-1 {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.export-button {
+  background-color: #03a9f4;
+  border-radius: 6;
+}
+.export-button:hover {
+  background-color: #03a9f4;
+  border-radius: 6;
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.ChartContent {
+  cursor: pointer;
+}
+
+::ng-deep .tagbox-search-button {
+  position: absolute;
+  top: 57%;
+  right: 3px;
+  transform: translateY(-50%);
+  height: 28px;
+  width: 28px;
+  padding: 0;
+  z-index: 10;
+}

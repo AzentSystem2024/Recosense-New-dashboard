@@ -1,0 +1,576 @@
+.popup-modal-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #1e293b;
+  padding: 8px 16px 10px 16px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &.dark-mode {
+    background-color: var(--base-bg, #18181b);
+    color: var(--text-color, #f1f5f9);
+  }
+}
+
+/* DataGrid Content Area */
+.grid-content-area {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Grid Styling with Light & Dark Theme Support */
+.custom-image-styled-grid {
+  height: 100%;
+  width: 100%;
+  flex: 1 1 auto;
+
+  ::ng-deep {
+    /* DataGrid Toolbar Styling */
+    .dx-datagrid-toolbar {
+      padding: 0 0 8px 0 !important;
+      background-color: transparent !important;
+
+      .dx-toolbar-items-container {
+        height: 38px !important;
+        overflow: visible !important;
+      }
+
+      .dx-toolbar-before {
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      .dx-toolbar-after {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding-right: 2px !important;
+      }
+
+      .dx-toolbar-item {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+    }
+
+    /* Active Filter Badge */
+    .active-filter-badge {
+      background-color: #e0f2fe;
+      color: #0284c7;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Circular Action Buttons */
+    .circle-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0;
+      transition: all 0.2s ease;
+      outline: none;
+
+      i {
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      &.sigma-btn {
+        font-family: serif, "Times New Roman", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+      }
+
+      &:hover {
+        background-color: #e0f2fe;
+        color: #0284c7;
+        border-color: #bae6fd;
+        transform: translateY(-1px);
+      }
+
+      &.active {
+        background-color: #0284c7;
+        color: #ffffff;
+        border-color: #0284c7;
+      }
+    }
+
+    /* Header Row (Light: Soft Pastel Blue, Dark: Deep Slate) */
+    .dx-datagrid-headers {
+      background-color: #e2f0fb !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    .dx-datagrid-headers .dx-header-row > td {
+      background-color: #e2f0fb !important;
+      color: #1e293b !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      vertical-align: middle !important;
+      padding: 10px 12px !important;
+      border-right: 1px solid #cbd5e1 !important;
+
+      .dx-column-indicators {
+        color: #64748b;
+      }
+    }
+
+    /* Filter Row */
+    .dx-datagrid-filter-row {
+      background-color: #f8fafc !important;
+
+      td {
+        padding: 4px 6px !important;
+        background-color: #f8fafc !important;
+      }
+
+      .dx-texteditor.dx-editor-outlined {
+        background-color: #ffffff;
+        border-radius: 4px;
+      }
+    }
+
+    /* Data Rows */
+    .dx-data-row > td {
+      font-size: 13px !important;
+      color: #334155 !important;
+      padding: 9px 12px !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .dx-row-alt > td {
+      background-color: #fafbfc !important;
+    }
+
+    /* Bottom Filter Panel */
+    .dx-datagrid-filter-panel {
+      background-color: #ffffff !important;
+      border-top: 1px solid #e2e8f0 !important;
+      padding: 8px 14px !important;
+      font-size: 13px !important;
+
+      .dx-datagrid-filter-panel-text {
+        color: #2563eb !important;
+        font-weight: 500 !important;
+      }
+
+      .dx-datagrid-filter-panel-clear-filter {
+        color: #2563eb !important;
+        text-decoration: underline !important;
+        font-weight: 600 !important;
+      }
+    }
+
+    /* Summary Footer Row (Always pinned, fully visible) */
+    .dx-datagrid-total-footer {
+      display: block !important;
+      visibility: visible !important;
+      background-color: #f8fafc !important;
+      border-top: 2px solid #0284c7 !important;
+      font-weight: 700 !important;
+      padding: 4px 0 !important;
+      min-height: 36px !important;
+
+      td {
+        padding: 8px 12px !important;
+        vertical-align: middle !important;
+        line-height: normal !important;
+      }
+    }
+
+    .dx-datagrid-summary-item {
+      color: #0284c7 !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      line-height: normal !important;
+    }
+
+    /* Pager */
+    .dx-pager {
+      border-top: 1px solid #f1f5f9 !important;
+      padding: 8px 0 !important;
+      font-size: 13px !important;
+
+      .dx-page-sizes .dx-page-size.dx-selection {
+        background-color: #0284c7 !important;
+        color: #ffffff !important;
+        border-radius: 50% !important;
+        width: 28px !important;
+        height: 28px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-weight: 600 !important;
+      }
+
+      .dx-pages .dx-page.dx-selection {
+        background-color: #0284c7 !important;
+        color: #ffffff !important;
+        border-radius: 50% !important;
+      }
+    }
+  }
+
+  /* Dark Theme DataGrid Overrides */
+  .dark-mode & {
+    ::ng-deep {
+      .active-filter-badge {
+        background-color: rgba(2, 132, 199, 0.2);
+        color: #38bdf8;
+        border-color: rgba(56, 189, 248, 0.3);
+      }
+
+      .circle-action-btn {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.15);
+        color: #cbd5e1;
+
+        &:hover {
+          background-color: rgba(2, 132, 199, 0.25);
+          color: #38bdf8;
+          border-color: #0284c7;
+        }
+
+        &.active {
+          background-color: #0284c7;
+          color: #ffffff;
+          border-color: #0284c7;
+        }
+      }
+
+      .dx-datagrid {
+        background-color: var(--base-bg, #18181b) !important;
+        color: var(--text-color, #f1f5f9) !important;
+      }
+
+      .dx-datagrid-headers {
+        background-color: #1e293b !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+      }
+
+      .dx-datagrid-headers .dx-header-row > td {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+        .dx-column-indicators {
+          color: #94a3b8;
+        }
+      }
+
+      .dx-datagrid-filter-row {
+        background-color: #18181b !important;
+
+        td {
+          background-color: #18181b !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .dx-texteditor.dx-editor-outlined {
+          background-color: #27272a !important;
+          color: #f1f5f9 !important;
+          border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+      }
+
+      .dx-data-row > td {
+        color: #e2e8f0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      }
+
+      .dx-row-alt > td {
+        background-color: rgba(255, 255, 255, 0.03) !important;
+      }
+
+      .dx-datagrid-filter-panel {
+        background-color: #18181b !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+        .dx-datagrid-filter-panel-text {
+          color: #60a5fa !important;
+        }
+
+        .dx-datagrid-filter-panel-clear-filter {
+          color: #93c5fd !important;
+        }
+      }
+
+      .dx-datagrid-total-footer {
+        background-color: #1e293b !important;
+        border-top: 2px solid #38bdf8 !important;
+
+        td {
+          color: #f8fafc !important;
+        }
+      }
+
+      .dx-datagrid-summary-item {
+        color: #38bdf8 !important;
+      }
+
+      .dx-pager {
+        background-color: #18181b !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #94a3b8 !important;
+      }
+    }
+  }
+}
+
+/* Skeleton Grid Loader (Theme Aware) */
+.popup-grid-skeleton {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 8px;
+  padding: 8px 0;
+
+  .skeleton-grid-header {
+    height: 42px;
+    width: 100%;
+    border-radius: 6px;
+    background-color: #e2f0fb;
+  }
+
+  .skeleton-grid-row {
+    height: 34px;
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  &.dark-skeleton {
+    .skeleton-grid-header {
+      background-color: #1e293b;
+    }
+    .shimmer {
+      background: linear-gradient(
+        90deg,
+        #27272a 0%,
+        #3f3f46 40%,
+        #52525b 50%,
+        #3f3f46 60%,
+        #27272a 100%
+      );
+      background-size: 250% 100%;
+    }
+  }
+}
+
+@keyframes shimmerWave {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #eef2f6 0%,
+    #f8fafc 40%,
+    #ffffff 50%,
+    #f8fafc 60%,
+    #eef2f6 100%
+  );
+  background-size: 250% 100%;
+  animation: shimmerWave 2s infinite ease-in-out;
+}
+
+/* Popup Container Overrides */
+::ng-deep .image-styled-popup-wrapper {
+  .dx-popup-normal {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .dx-popup-title {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 12px 18px !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+
+    .dx-toolbar-items-container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .dx-toolbar-before,
+    .dx-toolbar-center {
+      position: static !important;
+      width: auto !important;
+      max-width: calc(100% - 48px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      left: auto !important;
+      right: auto !important;
+      float: none !important;
+      flex: 0 1 auto !important;
+    }
+
+    .dx-toolbar-after {
+      position: static !important;
+      width: auto !important;
+      margin-left: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      padding: 0 !important;
+      left: auto !important;
+      right: auto !important;
+      float: none !important;
+      flex: 0 0 auto !important;
+    }
+
+    .dx-toolbar-item {
+      padding: 0 !important;
+      text-align: left !important;
+      display: flex !important;
+      align-items: center !important;
+      max-width: 100% !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+
+    .dx-toolbar-label {
+      text-align: left !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      color: #1e293b !important;
+      font-family: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      max-width: none !important;
+      width: auto !important;
+      min-width: 0 !important;
+
+      > div,
+      .dx-toolbar-item-content,
+      .dx-toolbar-item-content > div {
+        text-align: left !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-block !important;
+        max-width: none !important;
+        width: auto !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    .dx-closebutton {
+      color: #0284c7 !important;
+      border-radius: 50% !important;
+      width: 32px !important;
+      height: 32px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: background-color 0.2s ease;
+
+      .dx-button-content {
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .dx-icon-close {
+        color: #0284c7 !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+      }
+
+      &:hover {
+        background-color: #e0f2fe !important;
+      }
+    }
+  }
+
+  .dx-popup-content {
+    padding: 0 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Dark Theme Popup Container Overrides */
+  &.dark-theme {
+    .dx-popup-normal {
+      background-color: var(--base-bg, #18181b) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .dx-popup-title {
+      background-color: var(--base-bg, #18181b) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+
+      .dx-toolbar-label {
+        color: #f8fafc !important;
+        max-width: none !important;
+        width: auto !important;
+
+        > div,
+        .dx-toolbar-item-content,
+        .dx-toolbar-item-content > div {
+          color: #f8fafc !important;
+          text-align: left !important;
+          max-width: none !important;
+          width: auto !important;
+          white-space: nowrap !important;
+        }
+      }
+
+      .dx-closebutton {
+        color: #38bdf8 !important;
+
+        .dx-icon-close {
+          color: #38bdf8 !important;
+        }
+
+        &:hover {
+          background-color: rgba(56, 189, 248, 0.15) !important;
+        }
+      }
+    }
+
+    .dx-popup-content {
+      background-color: var(--base-bg, #18181b) !important;
+    }
+  }
+}

@@ -1,0 +1,183 @@
+@use "../../../variables.scss" as *;
+
+
+:host {
+  flex-direction: column;
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.layout-body {
+  flex: 1;
+  background-color: var(--background-color);
+  margin: 0px;
+}
+
+.tabs-nav-wrapper {
+  margin: 6px 5px 2px 5px;
+  padding: 4px;
+  background-color: var(--base-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+::ng-deep .custom-dashboard-tabs {
+  width: 100%;
+
+  .dx-tabs-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px !important;
+    background: transparent !important;
+    width: 100%;
+  }
+
+  .dx-tab {
+    flex: 1 1 auto;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    min-height: 36px !important;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-color, #495057) !important;
+    border: 1px solid transparent !important;
+    background-color: transparent !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+    text-align: center;
+
+    .dx-tab-content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: normal;
+      width: 100%;
+    }
+
+    .dx-tab-text {
+      font-weight: inherit;
+      letter-spacing: 0.15px;
+      white-space: nowrap;
+    }
+
+    &:hover:not(.dx-tab-selected) {
+      background-color: rgba(25, 118, 210, 0.08) !important;
+      border-color: rgba(25, 118, 210, 0.18) !important;
+      color: var(--accent-color, #1976d2) !important;
+      transform: translateY(-1px);
+    }
+
+    &.dx-tab-selected {
+      background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%) !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 3px 10px rgba(13, 71, 161, 0.35) !important;
+      transform: translateY(-1px);
+
+      .dx-tab-text {
+        color: #ffffff !important;
+      }
+    }
+  }
+
+  .dx-tabs-indicator,
+  .dx-tab-selected::after {
+    display: none !important;
+  }
+
+  .dx-tabs-nav-button,
+  .dx-tabs-nav-button-left,
+  .dx-tabs-nav-button-right {
+    display: none !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+.content {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  margin: 30px;
+  padding-bottom: 25Px;
+  background-color: var(--typography-bg);
+}
+
+.view-wrapper {
+  padding: 0px;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.toggle-button:hover {
+  background-color: #0056b3;
+}
+
+.toolbar-container {
+  flex: 1;
+  overflow: hidden;
+  transition: all 0.5s;
+  white-space: nowrap;
+}
+
+
+
+.cards {
+  display: grid;
+  width: 100%;
+  gap: 15px;
+  grid-template-columns: repeat(1, calc(50% - 10px));
+
+  &.grey {
+    margin: 10px 0;
+    grid-template-columns: repeat(10, calc(100% - 5px));
+
+    ::ng-deep .card {
+      background-color: var(--side-panel-background);
+      border: none;
+      height: 120px;
+
+      ::ng-deep {
+        .dx-button {
+          background-color: var(--side-panel-background);
+        }
+      }
+    }
+
+    ::ng-deep .dx-loadpanel-indicator {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.tabDataDiv{
+  padding: 5px;
+  border-radius: 5px;
+}

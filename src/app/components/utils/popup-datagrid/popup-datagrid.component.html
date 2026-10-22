@@ -1,0 +1,184 @@
+<dx-popup
+  [(visible)]="visible"
+  [width]="isFullScreen ? '100vw' : width"
+  [height]="isFullScreen ? '100vh' : height"
+  [fullScreen]="isFullScreen"
+  [showTitle]="true"
+  [title]="title"
+  [dragEnabled]="!isFullScreen"
+  [resizeEnabled]="!isFullScreen"
+  [closeOnOutsideClick]="false"
+  [showCloseButton]="true"
+  (onHiding)="close()"
+  [wrapperAttr]="{ class: isDark ? 'image-styled-popup-wrapper dark-theme' : 'image-styled-popup-wrapper' }"
+>
+  <div *dxTemplate="let data of 'content'" class="popup-modal-body" [class.dark-mode]="isDark">
+    <!-- Skeleton Table Loading State (Image 1 Style - Shimmer Effect, No Load Panel) -->
+    <div *ngIf="isLoading" class="popup-grid-skeleton" [class.dark-skeleton]="isDark">
+      <div class="skeleton-grid-header shimmer"></div>
+      <div *ngFor="let r of skeletonRows" class="skeleton-grid-row shimmer"></div>
+    </div>
+
+    <!-- DataGrid Container (Shown when loaded) -->
+    <div *ngIf="!isLoading" class="grid-content-area">
+      <dx-data-grid
+        #dataGrid
+        class="custom-image-styled-grid"
+        [dataSource]="normalizedDataSource"
+        [columns]="computedColumns"
+        [filterValue]="filterValue"
+        [showBorders]="true"
+        [columnAutoWidth]="true"
+        [allowColumnReordering]="true"
+        [allowColumnResizing]="true"
+        columnResizingMode="widget"
+        [rowAlternationEnabled]="true"
+        [hoverStateEnabled]="true"
+        [height]="'100%'"
+        noDataText="No records available"
+        (onContentReady)="onContentReady($event)"
+        (onExporting)="onExporting($event)"
+      >
+        <!-- DataGrid Native Toolbar Items (Eliminates duplicate toolbars) -->
+        <dxo-toolbar>
+          <!-- Active Filter Badge (Left) -->
+          <!-- <dxi-item location="before" [visible]="!!(filterValue && filterValue.length > 0)">
+            <div *dxTemplate>
+              <span class="active-filter-badge">
+                Filtered
+              </span>
+            </div>
+          </dxi-item> -->
+
+          <!-- 1. Filter Toggle Button (Header Filter & Filter Row) -->
+          <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn"
+                [class.active]="isFilterVisible"
+                [title]="isFilterVisible ? 'Hide filters' : 'Show filters'"
+                (click)="toggleFilter()"
+              >
+                <i class="dx-icon-filter"></i>
+              </button>
+            </div>
+          </dxi-item>
+
+          <!-- 2. Refresh Button -->
+          <!-- <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn"
+                title="Refresh Data"
+                (click)="refreshGrid()"
+              >
+                <i class="dx-icon-refresh"></i>
+              </button>
+            </div>
+          </dxi-item> -->
+
+          <!-- 3. Column Chooser Button -->
+          <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn"
+                title="Column Chooser"
+                (click)="showColumnChooser()"
+              >
+                <i class="dx-icon-bulletlist"></i>
+              </button>
+            </div>
+          </dxi-item>
+
+          <!-- 4. Export Button (Excel) -->
+          <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn"
+                title="Export to Excel"
+                (click)="exportExcelManual()"
+              >
+                <i class="dx-icon-export"></i>
+              </button>
+            </div>
+          </dxi-item>
+
+          <!-- 5. Summary Toggle Button (Sigma Σ) -->
+          <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn sigma-btn"
+                [class.active]="isSummaryVisible"
+                [title]="isSummaryVisible ? 'Hide column summaries' : 'Show column summaries'"
+                (click)="toggleSummary()"
+              >
+                <span>&Sigma;</span>
+              </button>
+            </div>
+          </dxi-item>
+
+          <!-- 6. Fullscreen / Expand Button -->
+          <dxi-item location="after">
+            <div *dxTemplate>
+              <button
+                type="button"
+                class="circle-action-btn"
+                [title]="isFullScreen ? 'Exit fullscreen' : 'Fullscreen'"
+                (click)="toggleFullScreen()"
+              >
+                <i [class]="isFullScreen ? 'dx-icon-collapse' : 'dx-icon-fullscreen'"></i>
+              </button>
+            </div>
+          </dxi-item>
+        </dxo-toolbar>
+        <!-- Paging & Pager (Matching Reference Image: Page sizes 10, 20, 50, 100) -->
+        <dxo-paging [pageSize]="10"></dxo-paging>
+        <dxo-pager
+          [visible]="true"
+          [showPageSizeSelector]="true"
+          [allowedPageSizes]="pageSizes"
+          [showInfo]="true"
+          [showNavigationButtons]="true"
+          displayMode="full"
+        ></dxo-pager>
+
+        <!-- Scrolling -->
+        <dxo-scrolling mode="virtual" rowRenderingMode="virtual"></dxo-scrolling>
+        <dxo-sorting mode="multiple"></dxo-sorting>
+
+        <!-- Filters: Header Filter and Filter Row toggleable via button -->
+        <dxo-header-filter [visible]="isFilterVisible"></dxo-header-filter>
+        <dxo-filter-row [visible]="isFilterVisible" applyFilter="auto"></dxo-filter-row>
+
+        <!-- Bottom Filter Panel -->
+        <dxo-filter-panel [visible]="true"></dxo-filter-panel>
+
+        <!-- Column Chooser -->
+        <dxo-column-chooser [enabled]="true" mode="select" [height]="450" [width]="300"></dxo-column-chooser>
+
+        <!-- Summary Row with Explicit Items -->
+        <dxo-summary *ngIf="isSummaryVisible">
+          <dxi-total-item
+            *ngFor="let item of computedSummaryItems"
+            [column]="item.column"
+            [summaryType]="item.summaryType"
+            [valueFormat]="item.valueFormat"
+            [displayFormat]="item.displayFormat"
+          ></dxi-total-item>
+        </dxo-summary>
+
+        <!-- Export -->
+        <dxo-export
+          [enabled]="true"
+          [formats]="['xlsx', 'pdf']"
+          [allowExportSelectedData]="false"
+        ></dxo-export>
+      </dx-data-grid>
+    </div>
+  </div>
+</dx-popup>

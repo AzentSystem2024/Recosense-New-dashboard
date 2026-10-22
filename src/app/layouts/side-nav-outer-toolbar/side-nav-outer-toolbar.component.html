@@ -1,0 +1,33 @@
+<app-header
+  class="layout-header"
+  [title]="appInfo.title"
+  [menuToggleEnabled]="true"
+  (menuToggle)="menuOpened = !menuOpened"
+></app-header>
+
+<div class="layout-body">
+  <div class="tabs-nav-wrapper">
+    <dx-tabs
+      #withText
+      class="custom-dashboard-tabs"
+      noDataText=" "
+      [width]="'100%'"
+      [selectedIndex]="selectedIndex"
+      [rtlEnabled]="false"
+      [scrollByContent]="true"
+      [showNavButtons]="false"
+      [dataSource]="tabs"
+      orientation="horizontal"
+      stylingMode="primary"
+      (onItemClick)="onTabChanged($event)"
+    ></dx-tabs>
+  </div>
+
+  <div class="mt-1">
+    <router-outlet *ngIf="tabdataavailable"> </router-outlet>
+
+    <app-empty-dashboard-message
+      *ngIf="!tabdataavailable"
+    ></app-empty-dashboard-message>
+  </div>
+</div>
