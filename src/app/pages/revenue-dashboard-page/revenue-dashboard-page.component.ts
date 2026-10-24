@@ -76,10 +76,27 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     this.chartSize = { width: window.innerWidth * 0.95 };
 
     if (this.chartInstance) {
-      this.chartInstance.option('size', { width: this.chartSize.width });
+      if (this.isZoomedIn('remittancePaidChart')) {
+        const targetChart = document.getElementById('remittancePaidChart');
+        if (targetChart) {
+          this.chartSize = {
+            width: Math.floor(targetChart.clientWidth - 20),
+            height: Math.floor(targetChart.clientHeight - 40),
+          };
+          this.chartInstance.option('size', this.chartSize);
+          this.chartInstance.render();
+        }
+      } else {
+        this.chartSize = {
+          width: Math.floor(window.innerWidth * 0.95),
+          height: 340,
+        };
+        this.chartInstance.option('size', this.chartSize);
+        this.chartInstance.render();
+      }
     }
   }
-  chartSize = { width: window.innerWidth * 0.95 };
+  chartSize: { width: number; height?: number } = { width: window.innerWidth * 0.95, height: 340 };
 
   pipe = new PercentPipe('en-US');
 
@@ -115,6 +132,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
   departmentNewValue: any[] = [];
   showGroups: boolean = true;
   caseWiseRevenueExport: boolean = false;
+  facilityExport: boolean = false;
 
   // Reusable popup datagrid state
   gridPopupVisible: boolean = false;
@@ -168,7 +186,6 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
   isloggedIn: any;
   ParamsUserId: any;
   chartInstance: any;
-  isZoomedInChart1 = false;
   dashboardID: any;
   // insurancePopupVisible:boolean = false;
   displayMode: any = 'full';
@@ -198,7 +215,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     private dataservice: DataService,
     private router: Router,
     private route: ActivatedRoute,
-  ) {}
+  ) { }
 
   onChartInitialized(e: any) {
     this.chartInstance = e.component; // Store reference to the chart
@@ -211,6 +228,10 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.loadingVisible = false;
     this.exportLoadingVisible = false;
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
   }
 
   onInsuranceSelectionChanged(e: any) {
@@ -282,6 +303,31 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     this.insuranceNewValue = selectedIDs;
   }
 
+  // Zoom and Export state
+  zoomedCharts: Set<string> = new Set<string>();
+
+  isZoomedIn(chartId: string): boolean {
+    return this.zoomedCharts.has(chartId);
+  }
+
+  get isZoomedInChart1(): boolean {
+    return this.zoomedCharts.has('chart1');
+  }
+  set isZoomedInChart1(val: boolean) {
+    if (val) this.zoomedCharts.add('chart1');
+    else this.zoomedCharts.delete('chart1');
+  }
+
+  get isZoomedInFacility(): boolean {
+    return this.zoomedCharts.has('facilityChart');
+  }
+  set isZoomedInFacility(val: boolean) {
+    if (val) this.zoomedCharts.add('facilityChart');
+    else this.zoomedCharts.delete('facilityChart');
+  }
+
+  private outsideClickListener: any = null;
+
   zoomChart(chartId: string): void {
     const allCharts = document.querySelectorAll('.ChartContent'); // Select all chart containers
     const targetChart = document.getElementById(chartId); // Get the chart to zoom
@@ -291,11 +337,15 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Toggle zoom if already zoomed in
+    if (this.zoomedCharts.has(chartId)) {
+      this.zoomOut(allCharts, targetChart);
+      return;
+    }
+
     // Apply zoom-in effect to the target chart
     targetChart.classList.add('zoomed-in');
-
-    this.caseWiseRevenueExport = true;
-    this.isZoomedInChart1 = true;
+    this.zoomedCharts.add(chartId);
 
     // Blur other charts
     allCharts.forEach((chart) => {
@@ -304,17 +354,39 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
       }
     });
 
+    if (chartId === 'remittancePaidChart' && this.chartInstance) {
+      setTimeout(() => {
+        const w = Math.floor(targetChart.clientWidth - 20);
+        const h = Math.floor(targetChart.clientHeight - 40);
+        this.chartSize = { width: w, height: h };
+        this.chartInstance.option('size', this.chartSize);
+        this.chartInstance.render();
+      }, 50);
+    }
+
+    // Remove existing outside click listener if any
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+    }
+
     // Exit zoom when clicking outside
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('.ChartContent')) {
+    this.outsideClickListener = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (
+        !target.closest('.ChartContent') &&
+        !target.closest('.dx-overlay') &&
+        !target.closest('.dx-menu-items-container') &&
+        !target.closest('.dx-export-menu')
+      ) {
         this.zoomOut(allCharts, targetChart);
-        document.body.removeEventListener('click', handleOutsideClick);
-        this.caseWiseRevenueExport = false;
-        this.isZoomedInChart1 = false;
       }
     };
 
-    document.body.addEventListener('click', handleOutsideClick);
+    setTimeout(() => {
+      if (this.outsideClickListener) {
+        document.body.addEventListener('click', this.outsideClickListener);
+      }
+    }, 0);
   }
 
   // Function to handle zoom-out
@@ -322,8 +394,32 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     targetChart.classList.remove('zoomed-in');
     targetChart.querySelector('.close-button')?.remove();
     allCharts.forEach((chart) => chart.classList.remove('blurred'));
-    this.caseWiseRevenueExport = false;
-    this.isZoomedInChart1 = false;
+    this.zoomedCharts.delete(targetChart.id);
+
+    if (targetChart.id === 'remittancePaidChart' && this.chartInstance) {
+      this.chartSize = {
+        width: Math.floor(window.innerWidth * 0.95),
+        height: 340,
+      };
+      this.chartInstance.option('size', this.chartSize);
+      this.chartInstance.render();
+    } else {
+      setTimeout(() => {
+        const chartEl = targetChart.querySelector('dx-chart') || targetChart.querySelector('dx-pie-chart');
+        if (chartEl) {
+          const widget = (window as any).DevExpress?.viz?.dxChart?.getInstance(chartEl)
+            || (window as any).DevExpress?.viz?.dxPieChart?.getInstance(chartEl);
+          if (widget) {
+            widget.render();
+          }
+        }
+      }, 50);
+    }
+
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
   }
 
   draggableFunction(containerId: string): void {
@@ -867,7 +963,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
       });
   }
 
-  onExportClick(e: any) {}
+  onExportClick(e: any) { }
 
   //================== Excel Export Function ==================
   exportExcel() {
@@ -1035,4 +1131,4 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
   declarations: [RevenueDashboardPageComponent],
   exports: [RevenueDashboardPageComponent],
 })
-export class RevenueDashboardPageModule {}
+export class RevenueDashboardPageModule { }

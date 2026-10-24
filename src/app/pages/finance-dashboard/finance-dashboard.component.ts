@@ -68,11 +68,47 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
   onResize() {
     this.chartSize = { width: window.innerWidth * 0.95 };
 
-    if (this.chartInstance) {
-      this.chartInstance.option('size', { width: this.chartSize.width });
-    }
+    const chartConfigs = [
+      { id: 'claimAnalysisChart', instance: this.chartInstance },
+      { id: 'insuranceAgeingChart', instance: this.ageingChartInstance },
+    ];
+
+    chartConfigs.forEach(({ id, instance }) => {
+      if (!instance) return;
+
+      if (this.isZoomedIn(id)) {
+        const targetChart = document.getElementById(id);
+        if (targetChart) {
+          const size = {
+            width: Math.floor(targetChart.clientWidth - 20),
+            height: Math.floor(targetChart.clientHeight - 40),
+          };
+          if (id === 'claimAnalysisChart') this.claimAnalysisChartSize = size;
+          else this.insuranceAgeingChartSize = size;
+          instance.option('size', size);
+          instance.render();
+        }
+      } else {
+        const defaultSize = {
+          width: Math.floor(window.innerWidth * 0.95),
+          height: 380,
+        };
+        if (id === 'claimAnalysisChart') this.claimAnalysisChartSize = defaultSize;
+        else this.insuranceAgeingChartSize = defaultSize;
+        instance.option('size', defaultSize);
+        instance.render();
+      }
+    });
   }
   chartSize = { width: window.innerWidth * 0.95 };
+  claimAnalysisChartSize: { width: number; height: number } = {
+    width: Math.floor(window.innerWidth * 0.95),
+    height: 380,
+  };
+  insuranceAgeingChartSize: { width: number; height: number } = {
+    width: Math.floor(window.innerWidth * 0.95),
+    height: 380,
+  };
   insurancePopupVisible = false;
   pipe = new PercentPipe('en-US');
 
@@ -106,6 +142,7 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
   showGroups: boolean = true;
 
   chartInstance: any;
+  ageingChartInstance: any;
   //===========graph datasource===========
   BarChartDataSource: any;
   pieChartDatasource: any;
@@ -235,6 +272,126 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
     this.chartInstance = e.component; // Store reference to the chart
   }
 
+  onAgeingChartInitialized(e: any) {
+    this.ageingChartInstance = e.component;
+  }
+
+  // Zoom and Export state
+  zoomedCharts: Set<string> = new Set<string>();
+  exportCharts: { [chartId: string]: boolean } = {};
+  private outsideClickListener: any = null;
+
+  isZoomedIn(chartId: string): boolean {
+    return this.zoomedCharts.has(chartId);
+  }
+
+  isExportEnabled(chartId: string): boolean {
+    return !!this.exportCharts[chartId];
+  }
+
+  zoomChart(chartId: string): void {
+    const allCharts = document.querySelectorAll('.ChartContent');
+    const targetChart = document.getElementById(chartId);
+
+    if (!targetChart) {
+      console.error(`Chart with ID '${chartId}' not found.`);
+      return;
+    }
+
+    if (this.zoomedCharts.has(chartId)) {
+      this.zoomOut(allCharts, targetChart);
+      return;
+    }
+
+    targetChart.classList.add('zoomed-in');
+    this.zoomedCharts.add(chartId);
+    this.exportCharts[chartId] = true;
+
+    allCharts.forEach((chart) => {
+      if (chart.id !== chartId) {
+        chart.classList.add('blurred');
+      }
+    });
+
+    const instance =
+      chartId === 'claimAnalysisChart'
+        ? this.chartInstance
+        : chartId === 'insuranceAgeingChart'
+        ? this.ageingChartInstance
+        : null;
+
+    if (instance) {
+      setTimeout(() => {
+        const w = Math.floor(targetChart.clientWidth - 20);
+        const h = Math.floor(targetChart.clientHeight - 40);
+        const size = { width: w, height: h };
+        if (chartId === 'claimAnalysisChart') {
+          this.claimAnalysisChartSize = size;
+        } else {
+          this.insuranceAgeingChartSize = size;
+        }
+        instance.option('size', size);
+        instance.option('export.enabled', true);
+        instance.render();
+      }, 50);
+    }
+
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+    }
+
+    this.outsideClickListener = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (
+        !target.closest('.ChartContent') &&
+        !target.closest('.dx-overlay') &&
+        !target.closest('.dx-menu-items-container') &&
+        !target.closest('.dx-export-menu')
+      ) {
+        this.zoomOut(allCharts, targetChart);
+      }
+    };
+
+    setTimeout(() => {
+      if (this.outsideClickListener) {
+        document.body.addEventListener('click', this.outsideClickListener);
+      }
+    }, 0);
+  }
+
+  zoomOut(allCharts: NodeListOf<Element>, targetChart: HTMLElement): void {
+    targetChart.classList.remove('zoomed-in');
+    allCharts.forEach((chart) => chart.classList.remove('blurred'));
+    this.zoomedCharts.delete(targetChart.id);
+    this.exportCharts[targetChart.id] = false;
+
+    const instance =
+      targetChart.id === 'claimAnalysisChart'
+        ? this.chartInstance
+        : targetChart.id === 'insuranceAgeingChart'
+        ? this.ageingChartInstance
+        : null;
+
+    if (instance) {
+      const defaultSize = {
+        width: Math.floor(window.innerWidth * 0.95),
+        height: 380,
+      };
+      if (targetChart.id === 'claimAnalysisChart') {
+        this.claimAnalysisChartSize = defaultSize;
+      } else {
+        this.insuranceAgeingChartSize = defaultSize;
+      }
+      instance.option('size', defaultSize);
+      instance.render();
+    }
+
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
+  }
+
   ngOnInit(): void {
     setTimeout(() => {
       this.get_initial_data();
@@ -244,6 +401,10 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.loadingVisible = false;
     this.exportLoadingVisible = false;
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
   }
 
   //================== Call initial value fetching ==========

@@ -75,10 +75,111 @@
   border-radius: 8px;
   background-color: var(--base-bg);
   border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1;
+  position: relative;
+
+  & > div:first-child {
+    width: 100% !important;
+    position: relative !important;
+  }
 
   dx-chart {
     cursor: pointer;
   }
+}
+
+::ng-deep .ChartContent:not(.zoomed-in) {
+  .dxc-export-menu,
+  .dx-export-menu,
+  g.dxc-export-menu,
+  g[class*="export-menu"],
+  [class*="export-menu"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+::ng-deep .ChartContent.zoomed-in {
+  .dxc-export-menu,
+  .dx-export-menu,
+  g.dxc-export-menu,
+  g[class*="export-menu"],
+  [class*="export-menu"] {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+#claimAnalysisChart:not(.zoomed-in) {
+  height: 380px !important;
+
+  dx-chart {
+    height: 370px !important;
+    width: 100% !important;
+  }
+}
+
+#insuranceAgeingChart:not(.zoomed-in) {
+  height: 380px !important;
+
+  dx-chart {
+    height: 370px !important;
+    width: 100% !important;
+  }
+}
+
+.ChartContent.zoomed-in {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  width: 75%;
+  height: 55%;
+  max-height: 58vh;
+  min-height: 380px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--border-color);
+  background-color: var(--base-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  box-sizing: border-box;
+
+  & > div:first-child {
+    width: 100% !important;
+    flex-shrink: 0;
+    position: relative !important;
+    z-index: 100;
+  }
+
+  dx-chart,
+  dx-pie-chart,
+  #chart {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    flex: 1 1 auto;
+    overflow: hidden !important;
+  }
+}
+
+.ChartContent.blurred {
+  filter: blur(5px);
+  opacity: 0.5;
+  pointer-events: none;
 }
 .graphTitle {
   font-size: large;

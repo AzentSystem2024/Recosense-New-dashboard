@@ -6,30 +6,18 @@
       <!-- First Group -->
       <div class="row ms-1 me-1" (click)="Show_toggle_Groups_By_Div_click()">
         <div class="col-2 m-0">
-          <dx-select-box
-            label="Search On"
-            labelMode="floating"
-            [dataSource]="SearchOnDatasource"
-            displayExpr="Name"
-            valueExpr="ID"
-            [(value)]="searchOnvalue"
-            required
-            [dropDownOptions]="{ height: 250 }"
-            [searchEnabled]="true"
-          ></dx-select-box>
+          <dx-select-box label="Search On" labelMode="floating" [dataSource]="SearchOnDatasource" displayExpr="Name"
+            valueExpr="ID" [(value)]="searchOnvalue" required [dropDownOptions]="{ height: 250 }"
+            [searchEnabled]="true"></dx-select-box>
         </div>
 
         <div class="col-2">
           <dx-form [formData]="dateForm" [labelMode]="'floating'">
-            <dxi-item
-              dataField="fromdate"
-              editorType="dxDateBox"
-              [editorOptions]="{
+            <dxi-item dataField="fromdate" editorType="dxDateBox" [editorOptions]="{
                 applyValueMode: 'instantly',
                 displayFormat: 'dd/MM/yyyy',
                 valueFormat: 'yyyy/MM/dd',
-              }"
-            >
+              }">
               <dxo-label text="From Date"></dxo-label>
             </dxi-item>
           </dx-form>
@@ -37,83 +25,44 @@
 
         <div class="col-2">
           <dx-form [formData]="dateForm" [labelMode]="'floating'">
-            <dxi-item
-              editorType="dxDateBox"
-              dataField="todate"
-              [editorOptions]="{
+            <dxi-item editorType="dxDateBox" dataField="todate" [editorOptions]="{
                 applyValueMode: 'instantly',
                 displayFormat: 'dd/MM/yyyy',
                 valueFormat: 'yyyy/MM/dd',
-              }"
-            >
+              }">
               <dxo-label text="To Date"></dxo-label>
             </dxi-item>
           </dx-form>
         </div>
 
         <div class="col-2">
-          <dx-select-box
-            [dataSource]="RejectionIndexDatasource"
-            displayExpr="Name"
-            valueExpr="ID"
-            [(value)]="rejectionIndexvalue"
-            required
-            label="Rejection Index"
-            labelMode="floating"
-            [dropDownOptions]="{ height: 250 }"
-            [searchEnabled]="true"
-          ></dx-select-box>
+          <dx-select-box [dataSource]="RejectionIndexDatasource" displayExpr="Name" valueExpr="ID"
+            [(value)]="rejectionIndexvalue" required label="Rejection Index" labelMode="floating"
+            [dropDownOptions]="{ height: 250 }" [searchEnabled]="true"></dx-select-box>
         </div>
 
         <div class="col-2">
-          <dx-tag-box
-            [searchEnabled]="true"
-            [dropDownOptions]="{ height: 250 }"
-            [items]="DenailCategoryDatasource"
-            displayExpr="Name"
-            valueExpr="ID"
-            [(value)]="denialcategoryvalue"
-            [showSelectionControls]="true"
-            [showClearButton]="true"
-            (onMultiTagPreparing)="onMultiTagDenialCategoryPreparing($event)"
-            selectAllMode="allPages"
-            [maxDisplayedTags]="0"
-            [multiline]="false"
-            applyValueMode="instantly"
-            label="Denial Category"
-            labelMode="floating"
-            (onValueChanged)="
+          <dx-tag-box [searchEnabled]="true" [dropDownOptions]="{ height: 250 }" [items]="DenailCategoryDatasource"
+            displayExpr="Name" valueExpr="ID" [(value)]="denialcategoryvalue" [showSelectionControls]="true"
+            [showClearButton]="true" (onMultiTagPreparing)="onMultiTagDenialCategoryPreparing($event)"
+            selectAllMode="allPages" [maxDisplayedTags]="0" [multiline]="false" applyValueMode="instantly"
+            label="Denial Category" labelMode="floating" (onValueChanged)="
               reorderDataSource(
                 'denialcategoryvalue',
                 'DenailCategoryDatasource'
               )
-            "
-          >
+            ">
           </dx-tag-box>
         </div>
 
         <div class="col-2">
-          <dx-tag-box
-            [searchEnabled]="true"
-            [dropDownOptions]="{ height: 250 }"
-            [items]="EncountrTypeDatasource"
-            [(value)]="encountertypevalue"
-            displayExpr="Name"
-            valueExpr="ID"
-            [showSelectionControls]="true"
-            [showClearButton]="true"
-            (onMultiTagPreparing)="onMultiTagPreparing($event)"
-            selectAllMode="allPages"
-            [maxDisplayedTags]="0"
-            [multiline]="false"
-            applyValueMode="instantly"
-            label="Encounter Type"
-            labelMode="floating"
-            [searchEnabled]="true"
-            (onValueChanged)="
+          <dx-tag-box [searchEnabled]="true" [dropDownOptions]="{ height: 250 }" [items]="EncountrTypeDatasource"
+            [(value)]="encountertypevalue" displayExpr="Name" valueExpr="ID" [showSelectionControls]="true"
+            [showClearButton]="true" (onMultiTagPreparing)="onMultiTagPreparing($event)" selectAllMode="allPages"
+            [maxDisplayedTags]="0" [multiline]="false" applyValueMode="instantly" label="Encounter Type"
+            labelMode="floating" [searchEnabled]="true" (onValueChanged)="
               reorderDataSource('encountertypevalue', 'EncountrTypeDatasource')
-            "
-          >
+            ">
           </dx-tag-box>
         </div>
       </div>
@@ -123,17 +72,9 @@
         <!-- Second Group -->
         <div class="row mt-1 ms-1 me-1">
           <div class="col-10">
-            <dx-drop-down-box
-              class="dropdowncontent"
-              labelMode="floating"
-              labelLocation="left"
-              label="Facility value"
-              [(value)]="facilityvalue"
-              valueExpr="ID"
-              displayExpr="Name"
-              [showClearButton]="true"
-              [dataSource]="modifiedFacilityDatasource"
-              [dropDownOptions]="{
+            <dx-drop-down-box class="dropdowncontent" labelMode="floating" labelLocation="left" label="Facility value"
+              [(value)]="facilityvalue" valueExpr="ID" displayExpr="Name" [showClearButton]="true"
+              [dataSource]="modifiedFacilityDatasource" [dropDownOptions]="{
                 width: '70%',
                 height: '45vh',
                 position: {
@@ -142,12 +83,9 @@
                   of: '.dropdowncontent',
                   collision: 'fit flip',
                 },
-              }"
-            >
+              }">
               <div c *dxTemplate="let data of 'content'">
-                <dx-data-grid
-                  [dataSource]="modifiedFacilityDatasource"
-                  [columns]="[
+                <dx-data-grid [dataSource]="modifiedFacilityDatasource" [columns]="[
                     { dataField: 'ID', caption: 'Facility ID', width: 'auto' },
                     {
                       dataField: 'ShortName',
@@ -163,154 +101,66 @@
                       caption: 'Provider Type',
                       width: 'auto',
                     },
-                  ]"
-                  [selection]="{ mode: 'multiple' }"
-                  [hoverStateEnabled]="true"
-                  [paging]="{ enabled: true, pageSize: 10 }"
-                  [filterRow]="{ visible: true }"
-                  [headerFilter]="{ visible: true }"
-                  [scrolling]="{ mode: 'virtual' }"
-                  [(selectedRowKeys)]="facilityvalue"
-                  (onSelectionChanged)="
+                  ]" [selection]="{ mode: 'multiple' }" [hoverStateEnabled]="true"
+                  [paging]="{ enabled: true, pageSize: 10 }" [filterRow]="{ visible: true }"
+                  [headerFilter]="{ visible: true }" [scrolling]="{ mode: 'virtual' }"
+                  [(selectedRowKeys)]="facilityvalue" (onSelectionChanged)="
                     onSelectionChanged(
                       $event,
                       this.FacilityDataSource,
                       'modifiedFacilityDatasource'
                     )
-                  "
-                  width="'50%'"
-                  [height]="'100%'"
-                >
+                  " width="'50%'" [height]="'100%'">
                 </dx-data-grid>
               </div>
             </dx-drop-down-box>
           </div>
 
           <div class="col-2 me-auto justify-content-center">
-            <dx-button
-              class="add-card mt-2"
-              icon="refresh"
-              text="Apply"
-              type="success"
-              stylingMode="contained"
-              (click)="applyButtonClicked()"
-            ></dx-button>
+            <dx-button class="add-card mt-2" icon="refresh" text="Apply" type="success" stylingMode="contained"
+              (click)="applyButtonClicked()"></dx-button>
           </div>
         </div>
 
         <!-- ---Third row--- -->
         <div class="row mt-1 ms-1 me-1">
-          <div class="col-2">
-            <dx-tag-box
-              [searchEnabled]="true"
-              [dropDownOptions]="{ height: 250 }"
-              [items]="blockDataSource"
-              displayExpr="Name"
-              valueExpr="ID"
-              [(value)]="blockValue"
-              required
-              label="Block"
-              labelMode="floating"
-              [showSelectionControls]="true"
-              [showClearButton]="true"
-              (onMultiTagPreparing)="onMultiTagBlockPreparing($event)"
-              selectAllMode="allPages"
-              [maxDisplayedTags]="0"
-              [multiline]="false"
-              applyValueMode="instantly"
-              (onValueChanged)="
-                reorderDataSource('blockValue', 'blockDataSource')
-              "
-            ></dx-tag-box>
-          </div>
-
-          <div class="col-3">
-            <dx-tag-box
-              [searchEnabled]="true"
-              [dropDownOptions]="{ height: 250 }"
-              [items]="departmentDataSource"
-              displayExpr="Name"
-              valueExpr="ID"
-              [(value)]="departmentValue"
-              label="Department"
-              labelMode="floating"
-              [showSelectionControls]="true"
-              [showClearButton]="true"
-              (onMultiTagPreparing)="onMultiTagDepartmentPreparing($event)"
-              selectAllMode="allPages"
-              [maxDisplayedTags]="0"
-              [multiline]="false"
-              applyValueMode="instantly"
-            ></dx-tag-box>
+          <div class="col">
+            <dx-tag-box [searchEnabled]="true" [dropDownOptions]="{ height: 250 }" [items]="departmentDataSource"
+              displayExpr="Name" valueExpr="ID" [(value)]="departmentValue" label="Department" labelMode="floating"
+              [showSelectionControls]="true" [showClearButton]="true"
+              (onMultiTagPreparing)="onMultiTagDepartmentPreparing($event)" selectAllMode="allPages"
+              [maxDisplayedTags]="0" [multiline]="false" applyValueMode="instantly"></dx-tag-box>
           </div>
           <!-- (onValueChanged)="
                 reorderDataSource('departmentValue', 'departmentDataSource')
               " -->
-          <div class="col-3">
-            <dx-tag-box
-              [searchEnabled]="true"
-              [dropDownOptions]="{ height: 250 }"
-              [items]="clinicianDataSource"
-              displayExpr="Name"
-              valueExpr="ID"
-              [(value)]="clinicianValue"
-              label="Clinician"
-              labelMode="floating"
-              [showSelectionControls]="true"
-              [showClearButton]="true"
-              (onMultiTagPreparing)="onMultiTagDepartmentPreparing($event)"
-              selectAllMode="allPages"
-              [maxDisplayedTags]="0"
-              [multiline]="false"
-              applyValueMode="instantly"
-            ></dx-tag-box>
+          <div class="col">
+            <dx-tag-box [searchEnabled]="true" [dropDownOptions]="{ height: 250 }" [items]="clinicianDataSource"
+              displayExpr="Name" valueExpr="ID" [(value)]="clinicianValue" label="Clinician" labelMode="floating"
+              [showSelectionControls]="true" [showClearButton]="true"
+              (onMultiTagPreparing)="onMultiTagDepartmentPreparing($event)" selectAllMode="allPages"
+              [maxDisplayedTags]="0" [multiline]="false" applyValueMode="instantly"></dx-tag-box>
           </div>
 
-          <div class="col-2 d-flex align-items-end">
+          <div class="col d-flex align-items-end">
             <div class="position-relative flex-grow-1" style="min-width: 0">
-              <dx-tag-box
-                #insuranceTagBox
-                [searchEnabled]="false"
-                displayExpr="Name"
-                valueExpr="ID"
-                label="Insurance"
-                labelMode="floating"
-                [(value)]="insuranceNewValue"
-                [items]="insuranceSelectedItems"
-                [showSelectionControls]="false"
-                [showClearButton]="true"
-                [multiline]="false"
-                [readOnly]="true"
-                applyValueMode="instantly"
-                [dropDownOptions]="{ height: 250 }"
-                (click)="handleInsuranceClick($event)"
-                [attr.title]="getInsuranceTooltip()"
-              ></dx-tag-box>
+              <dx-tag-box #insuranceTagBox [searchEnabled]="false" displayExpr="Name" valueExpr="ID" label="Insurance"
+                labelMode="floating" [(value)]="insuranceNewValue" [items]="insuranceSelectedItems"
+                [showSelectionControls]="false" [showClearButton]="true" [multiline]="false" [readOnly]="true"
+                applyValueMode="instantly" [dropDownOptions]="{ height: 250 }" (click)="handleInsuranceClick($event)"
+                [attr.title]="getInsuranceTooltip()"></dx-tag-box>
 
               <!-- Search icon positioned inside the tag-box -->
-              <dx-button
-                icon="search"
-                (onClick)="openInsurancePopup()"
-                class="tagbox-search-button"
-              ></dx-button>
+              <dx-button icon="search" (onClick)="openInsurancePopup()" class="tagbox-search-button"></dx-button>
             </div>
           </div>
 
           <div class="col-2 me-2 justify-content-center">
-            <dx-drop-down-button
-              class="mt-2"
-              text="Export"
-              icon="export"
-              [width]="'auto'"
-              [visible]="vibleExportBtn"
-              [items]="exportOptions"
-              keyExpr="id"
-              displayExpr="text"
-              (onItemClick)="onExportClick($event)"
+            <dx-drop-down-button class="mt-2" text="Export" icon="export" [width]="'auto'" [visible]="vibleExportBtn"
+              [items]="exportOptions" keyExpr="id" displayExpr="text" (onItemClick)="onExportClick($event)"
               [elementAttr]="{
                 class: 'export-button',
-              }"
-            >
+              }">
             </dx-drop-down-button>
           </div>
         </div>
@@ -319,13 +169,8 @@
       <!-- Toggle Button -->
       <div class="row justify-content-center p-0 m-0">
         <div class="col-12 text-center">
-          <dx-button
-            class="toggle-button"
-            [icon]="showGroups ? 'chevronup' : 'chevrondown'"
-            stylingMode="outlined"
-            type="default"
-            (click)="toggleGroups()"
-          ></dx-button>
+          <dx-button class="toggle-button" [icon]="showGroups ? 'chevronup' : 'chevrondown'" stylingMode="outlined"
+            type="default" (click)="toggleGroups()"></dx-button>
         </div>
       </div>
       <!-- Toggle Button end -->
@@ -335,9 +180,7 @@
   <!-- =============================Card data Div============================= -->
   <div class="graph-scroll-container">
     <div class="">
-      <div
-        class="ExportDiv2 stat-cards-row row ms-3 me-1 d-flex flex-nowrap gap-2 justify-content-start overflow-auto"
-      >
+      <div class="ExportDiv2 stat-cards-row row ms-3 me-1 d-flex flex-nowrap gap-2 justify-content-start overflow-auto">
         <!-- Claimed Card -->
         <div class="card stat-card claimedCard p-0 m-0">
           <div class="card-body">
@@ -452,77 +295,49 @@
 
       <div class="graphContainer ExportDiv3">
         <div class="d-flex gap-1">
-          <div class="ChartContent">
-            <dx-chart
-              [size]="chartSize"
-              (onInitialized)="onChartInitialized($event)"
-              class="m-2 ps-5 pe-5"
-              palette="violet"
-              [dataSource]="RemittanceRejectionPercentDatasource"
-              (dblclick)="onChartDblClick('claimData')"
-            >
-              <dxo-title
-                class="graphTitle"
-                text="Remittance % and Rejection %"
-                hint=""
-                [font]="{
+          <div class="ChartContent" id="remittanceRejectionChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 4px; z-index: 20"
+                [style.right]="isZoomedIn('remittanceRejectionChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('remittanceRejectionChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('remittanceRejectionChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('remittanceRejectionChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart [size]="remittanceChartSize" (onInitialized)="onChartInitialized($event)" class="m-1 ps-2 pe-2"
+              palette="violet" [dataSource]="RemittanceRejectionPercentDatasource"
+              (dblclick)="onChartDblClick('claimData')">
+              <dxo-export [enabled]="isExportEnabled('remittanceRejectionChart')"></dxo-export>
+              <dxo-title class="graphTitle" text="Remittance % and Rejection %" hint="" [font]="{
                   size: 20,
                   weight: 700,
                   family: 'Arial',
-                }"
-                [alignment]="'center'"
-              ></dxo-title>
-              <dxi-series
-                valueField="RemittedPercent"
-                name="Remittance %"
-                color="#059669"
-              >
-                <dxo-label
-                  [visible]="true"
-                  [backgroundColor]="'transparent'"
+                }" [alignment]="'center'"></dxo-title>
+              <dxi-series valueField="RemittedPercent" name="Remittance %" color="#059669">
+                <dxo-label [visible]="true" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                   <dxo-connector [visible]="false"></dxo-connector>
                   <dxo-format type="fixedPoint" precision="2"></dxo-format>
                 </dxo-label>
               </dxi-series>
-              <dxi-series
-                valueField="RejectedPercent"
-                name="Rejection %"
-                color="#DC2626"
-              >
-                <dxo-label
-                  [visible]="true"
-                  [backgroundColor]="'transparent'"
+              <dxi-series valueField="RejectedPercent" name="Rejection %" color="#DC2626">
+                <dxo-label [visible]="true" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                   <dxo-connector [visible]="false"></dxo-connector>
                   <dxo-format type="fixedPoint" precision="2"></dxo-format>
-                  <dxo-position [offset]="30"></dxo-position></dxo-label
-              ></dxi-series>
+                  <dxo-position [offset]="30"></dxo-position></dxo-label></dxi-series>
 
-              <dxo-common-series-settings
-                #seriesSettings
-                argumentField="Month"
-                type="spline"
-              >
+              <dxo-common-series-settings #seriesSettings argumentField="Month" type="spline">
               </dxo-common-series-settings>
               <dxo-margin [bottom]="20"></dxo-margin>
               <dxo-common-axis-settings>
                 <dxo-grid [visible]="true"></dxo-grid>
               </dxo-common-axis-settings>
-              <dxo-legend
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              >
+              <dxo-legend verticalAlignment="bottom" horizontalAlignment="center">
               </dxo-legend>
-              <dxo-argument-axis
-                type="discrete"
-                [allowDecimals]="false"
-                [axisDivisionFactor]="60"
-              >
+              <dxo-argument-axis type="discrete" [allowDecimals]="false" [axisDivisionFactor]="60">
                 <dxo-label [visible]="true">
                   <dxo-format type="decimal"></dxo-format>
                 </dxo-label>
@@ -537,60 +352,58 @@
         <!-- <div class="d-flex gap-1" id="dragg1"> -->
         <div class="d-flex gap-1">
           <!-- <div class="ChartContent text-center draggable" draggable="true" id="chart1" (dblclick)="zoomChart('chart1')"> -->
-          <div class="ChartContent text-center">
-            <dx-pie-chart
-              class="p-0 m-0"
-              [palette]="['#D97706', '#DC2626']"
-              [dataSource]="CaseTypeRejectionDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
+          <div class="ChartContent text-center" id="caseTypeChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('caseTypeChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('caseTypeChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('caseTypeChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('caseTypeChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-pie-chart class="p-0 m-0" [palette]="['#D97706', '#DC2626']" [dataSource]="CaseTypeRejectionDataSource"
+              (dblclick)="onChartDblClick('denialData')">
               <dxo-title text="Case Type Rejection %" hint=""></dxo-title>
-              <dxo-legend
-                orientation="horizontal"
-                itemTextPosition="right"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-                [columnCount]="4"
-              ></dxo-legend>
+              <dxo-legend orientation="horizontal" itemTextPosition="right" verticalAlignment="bottom"
+                horizontalAlignment="center" [columnCount]="4"></dxo-legend>
               <dxi-series argumentField="CaseType" valueField="Rejected">
-                <dxo-label
-                  [visible]="true"
-                  position="columns"
-                  [customizeText]="customizeLabel"
-                >
+                <dxo-label [visible]="true" position="columns" [customizeText]="customizeLabel">
                   <dxo-connector [visible]="true"></dxo-connector>
                 </dxo-label>
               </dxi-series>
-              <dxo-export [enabled]="false"></dxo-export>
+              <dxo-export [enabled]="isExportEnabled('caseTypeChart')"></dxo-export>
             </dx-pie-chart>
           </div>
-          <!-- <div class="ChartContent text-center draggable" draggable="true" id="chart2" (dblclick)="zoomChart('chart2')"> -->
-          <div class="ChartContent text-center">
-            <dx-pie-chart
-              class="p-0 m-0"
-              type="doughnut"
-              palette="Soft Pastel"
-              [dataSource]="DenialGroupdataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title text="Denial Group" hint=""></dxo-title>
-              <dxi-series argumentField="Group" valueField="Rejected">
-                <dxo-label
-                  [visible]="true"
-                  position="columns"
-                  [customizeText]="customizeLabel"
-                >
-                  <dxo-connector [visible]="true"></dxo-connector>
+          <!-- <div class="ChartContent draggable" draggable="true" id="chart4"> -->
+          <div class="ChartContent" id="denialCategoryChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('denialCategoryChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('denialCategoryChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('denialCategoryChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('denialCategoryChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="DenialCategoryRejectionDataSource"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('denialCategoryChart')"></dxo-export>
+              <dxo-title text="Denial Category Rejected Amount" hint=""></dxo-title>
+              <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Category" argumentField="Code" valueField="Rejected" type="bar" color="#FF0000">
+                <dxo-label [visible]="true" format="millions" position="outside" [rotationAngle]="-75"
+                  [customizeText]="MillioncustomizeLabel" [backgroundColor]="'transparent'"
+                  [border]="{ visible: false, color: '#294730', width: 1 }"
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-legend
-                orientation="horizontal"
-                itemTextPosition="right"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-                [columnCount]="4"
-              ></dxo-legend>
-            </dx-pie-chart>
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="DenialCategoryDataCustomizeTooltip"></dxo-tooltip>
+              <dxo-argument-axis [position]="'bottom'" [label]="{
+                  rotationAngle: -60,
+                  overlappingBehavior: 'rotate',
+                  customizeText: formatXAxisText,
+                }">
+              </dxo-argument-axis>
+            </dx-chart>
           </div>
         </div>
       </div>
@@ -598,152 +411,9 @@
       <div class="graphContainer ExportDiv5">
         <!-- <div class="d-flex gap-1" id="dragg2"> -->
         <div class="d-flex gap-1">
-          <!-- <div class="ChartContent draggable" draggable="true" id="chart4"> -->
-          <div class="ChartContent">
-            <dx-chart
-              id="chart"
-              [dataSource]="DenialCategoryRejectionDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title
-                text="Denial Category Rejected Amount"
-                hint=""
-              ></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Category"
-                argumentField="Code"
-                valueField="Rejected"
-                type="bar"
-                color="#FF0000"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  position="outside"
-                  [rotationAngle]="-75"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
-                  [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
-                </dxo-label>
-              </dxi-series>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="DenialCategoryDataCustomizeTooltip"
-              ></dxo-tooltip>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
-                  rotationAngle: -60,
-                  overlappingBehavior: 'rotate',
-                  customizeText: formatXAxisText,
-                }"
-              >
-              </dxo-argument-axis>
-            </dx-chart>
-          </div>
-
+          <!-- <div class="ChartContent text-center draggable" draggable="true" id="chart2" (dblclick)="zoomChart('chart2')"> -->
           <!-- <div class="ChartContent draggable" draggable="true" id="chart5"> -->
-          <div class="ChartContent">
-            <dx-chart
-              id="chart"
-              [dataSource]="BlockWiseRejectionDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title text="Block Wise Rejected Amount" hint=""></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Block"
-                argumentField="Code"
-                valueField="Rejected"
-                type="bar"
-                color="#E11D48"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  position="outside"
-                  [rotationAngle]="-75"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
-                  [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
-                </dxo-label>
-              </dxi-series>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="BlockWiseDataCustomizeTooltip"
-              ></dxo-tooltip>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
-                  rotationAngle: -60,
-                  overlappingBehavior: 'rotate',
-                  customizeText: formatXAxisText,
-                }"
-              >
-              </dxo-argument-axis>
-            </dx-chart>
-          </div>
 
-          <div class="ChartContent">
-            <!-- <div class="ChartContent draggable" draggable="true" id="chart6"> -->
-            <dx-chart
-              id="chart"
-              [dataSource]="RejectionAccountabilityDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title text="Rejection Accountability" hint=""></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Accountability"
-                argumentField="Code"
-                valueField="Rejected"
-                type="bar"
-                color="#D97706"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  position="outside"
-                  [rotationAngle]="-75"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
-                  [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
-                </dxo-label>
-              </dxi-series>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="RejectionAccountabilityDataCustomizeTooltip"
-              ></dxo-tooltip>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
-                  rotationAngle: -60,
-                  overlappingBehavior: 'rotate',
-                  customizeText: formatXAxisText,
-                }"
-              >
-              </dxo-argument-axis>
-            </dx-chart>
-          </div>
         </div>
       </div>
 
@@ -751,145 +421,94 @@
         <!-- <div class="d-flex gap-1" id="dragg3"> -->
         <div class="d-flex gap-1">
           <!-- <div class="ChartContent p-3 draggable" draggable="true" id="chart7"> -->
-          <div class="ChartContent p-3">
-            <dx-chart
-              id="chart"
-              [dataSource]="ToptenInsuranceRejectedDataSource"
-              [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title
-                text="Top 10 Insurance Rejected Amount"
-                hint=""
-              ></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Insurance"
-                argumentField="InsuranceShortName"
-                valueField="Rejected"
-                type="bar"
-                color="#7C3AED"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
-                  [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+          <div class="ChartContent p-3" id="top10InsuranceChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('top10InsuranceChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('top10InsuranceChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('top10InsuranceChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('top10InsuranceChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="ToptenInsuranceRejectedDataSource" [rotated]="true"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('top10InsuranceChart')"></dxo-export>
+              <dxo-title text="Top 10 Insurance Rejected Amount" hint=""></dxo-title>
+              <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Insurance" argumentField="InsuranceShortName" valueField="Rejected" type="bar"
+                color="#7C3AED">
+                <dxo-label [visible]="true" format="millions" [customizeText]="MillioncustomizeLabel"
+                  [backgroundColor]="'transparent'" [border]="{ visible: false, color: '#294730', width: 1 }"
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
+              <dxo-argument-axis [position]="'bottom'" [label]="{
                   rotationAngle: -60,
                   overlappingBehavior: 'rotate',
                   customizeText: formatXAxisText,
-                }"
-              >
+                }">
               </dxo-argument-axis>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="top10InsuranceDataCustomizeTooltip"
-              ></dxo-tooltip>
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="top10InsuranceDataCustomizeTooltip"></dxo-tooltip>
             </dx-chart>
           </div>
           <!-- <div class="ChartContent p-3 draggable" draggable="true" id="chart8"> -->
-          <div class="ChartContent p-3">
-            <dx-chart
-              id="chart"
-              [dataSource]="TopTenFacilityRejectedDataSource"
-              [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title
-                text="Top 10 Facility Rejected Amount"
-                hint=""
-              ></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Facility"
-                argumentField="FacilityShortName"
-                valueField="Rejected"
-                type="bar"
-                color="#0D9488"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
-                  [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+          <div class="ChartContent p-3" id="top10FacilityChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('top10FacilityChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('top10FacilityChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('top10FacilityChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('top10FacilityChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="TopTenFacilityRejectedDataSource" [rotated]="true"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('top10FacilityChart')"></dxo-export>
+              <dxo-title text="Top 10 Facility Rejected Amount" hint=""></dxo-title>
+              <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Facility" argumentField="FacilityShortName" valueField="Rejected" type="bar"
+                color="#0D9488">
+                <dxo-label [visible]="true" format="millions" [customizeText]="MillioncustomizeLabel"
+                  [backgroundColor]="'transparent'" [border]="{ visible: false, color: '#294730', width: 1 }"
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="top10FacilityDataCustomizeTooltip"
-              ></dxo-tooltip>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="top10FacilityDataCustomizeTooltip"></dxo-tooltip>
+              <dxo-argument-axis [position]="'bottom'" [label]="{
                   rotationAngle: -60,
                   overlappingBehavior: 'rotate',
                   customizeText: formatXAxisText,
-                }"
-              >
+                }">
               </dxo-argument-axis>
             </dx-chart>
           </div>
           <!-- <div class="ChartContent p-3 draggable" draggable="true" id="chart9"> -->
-          <div class="ChartContent p-3">
-            <dx-chart
-              id="chart"
-              [dataSource]="TopTenCodeRejectedDataSource"
-              [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')"
-            >
+          <div class="ChartContent p-3" id="top10CodeChart">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('top10CodeChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('top10CodeChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('top10CodeChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('top10CodeChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="TopTenCodeRejectedDataSource" [rotated]="true"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('top10CodeChart')"></dxo-export>
               <dxo-title text="Top 10 Code Rejected Amount" hint=""></dxo-title>
-              <dxo-legend
-                [visible]="false"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Code"
-                argumentField="CPTCode"
-                valueField="Rejected"
-                type="bar"
-                color="#3B82F6"
-              >
-                <dxo-label
-                  [visible]="true"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
+              <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Code" argumentField="CPTCode" valueField="Rejected" type="bar" color="#3B82F6">
+                <dxo-label [visible]="true" [customizeText]="MillioncustomizeLabel" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="top10CodeDataCustomizeTooltip"
-              ></dxo-tooltip>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="top10CodeDataCustomizeTooltip"></dxo-tooltip>
+              <dxo-argument-axis [position]="'bottom'" [label]="{
                   rotationAngle: -60,
                   overlappingBehavior: 'rotate',
                   customizeText: formatXAxisText,
-                }"
-              >
+                }">
               </dxo-argument-axis>
             </dx-chart>
           </div>
@@ -898,103 +517,66 @@
 
       <div class="graphContainer ExportDiv7">
         <div class="d-flex gap-1">
-          <div class="ChartContent" style="padding-bottom: 80px">
-            <dx-chart
-              id="chart"
-              [dataSource]="TopTenDepartmentWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title
-                text="Top 10 Department Wise Rejected Amount"
-                hint=""
-              ></dxo-title>
-              <dxo-legend
-                [visible]="true"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Department"
-                argumentField="Department"
-                valueField="Rejected"
-                type="bar"
-                color="#E11D48"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  position="outside"
-                  [rotationAngle]="-75"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
+          <div class="ChartContent" id="top10DepartmentChart" style="padding-bottom: 80px">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('top10DepartmentChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('top10DepartmentChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('top10DepartmentChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('top10DepartmentChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="TopTenDepartmentWiseRejectedDataSource"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('top10DepartmentChart')"></dxo-export>
+              <dxo-title text="Top 10 Department Wise Rejected Amount" hint=""></dxo-title>
+              <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Department" argumentField="Department" valueField="Rejected" type="bar" color="#E11D48">
+                <dxo-label [visible]="true" format="millions" position="outside" [rotationAngle]="-75"
+                  [customizeText]="MillioncustomizeLabel" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
+              <dxo-argument-axis [position]="'bottom'" [label]="{
                   rotationAngle: -35,
                   overlappingBehavior: 'rotate',
                   customizeText: formatXAxisText,
-                }"
-              >
+                }">
               </dxo-argument-axis>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="top10DepartmentDataCustomizeTooltip"
-              ></dxo-tooltip>
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="top10DepartmentDataCustomizeTooltip"></dxo-tooltip>
             </dx-chart>
           </div>
 
-          <div class="ChartContent" style="padding-bottom: 80px">
-            <dx-chart
-              id="chart"
-              [dataSource]="TopTenDoctorWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('denialData')"
-            >
-              <dxo-title
-                text="Top 10 Dr Wise Rejected Amount"
-                hint=""
-              ></dxo-title>
-              <dxo-legend
-                [visible]="true"
-                verticalAlignment="bottom"
-                horizontalAlignment="center"
-              ></dxo-legend>
-              <dxi-series
-                name="Clinician"
-                argumentField="ClinicianShortName"
-                valueField="Rejected"
-                type="bar"
-                color="#D97706"
-              >
-                <dxo-label
-                  [visible]="true"
-                  format="millions"
-                  [rotationAngle]="-75"
-                  position="outside"
-                  [customizeText]="MillioncustomizeLabel"
-                  [backgroundColor]="'transparent'"
+          <div class="ChartContent" id="top10DoctorChart" style="padding-bottom: 80px">
+            <div style="position: relative; width: 100%">
+              <div style="position: absolute; top: 8px; z-index: 10"
+                [style.right]="isZoomedIn('top10DoctorChart') ? '50px' : '8px'">
+                <dx-button [icon]="isZoomedIn('top10DoctorChart') ? 'collapse' : 'expandform'"
+                  [hint]="isZoomedIn('top10DoctorChart') ? 'Zoom out' : 'Zoom in'" type="normal"
+                  (onClick)="zoomChart('top10DoctorChart')" class="expand-btn"></dx-button>
+              </div>
+            </div>
+            <dx-chart id="chart" [dataSource]="TopTenDoctorWiseRejectedDataSource"
+              (dblclick)="onChartDblClick('denialData')">
+              <dxo-export [enabled]="isExportEnabled('top10DoctorChart')"></dxo-export>
+              <dxo-title text="Top 10 Dr Wise Rejected Amount" hint=""></dxo-title>
+              <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
+              <dxi-series name="Clinician" argumentField="ClinicianShortName" valueField="Rejected" type="bar"
+                color="#D97706">
+                <dxo-label [visible]="true" format="millions" [rotationAngle]="-75" position="outside"
+                  [customizeText]="MillioncustomizeLabel" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
-                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }"
-                >
+                  [font]="{ color: 'var(--text-color)', weight: 400, size: 14 }">
                 </dxo-label>
               </dxi-series>
-              <dxo-argument-axis
-                [position]="'bottom'"
-                [label]="{
+              <dxo-argument-axis [position]="'bottom'" [label]="{
                   rotationAngle: -35,
                   overlappingBehavior: 'rotate',
                   customizeText: formatXAxisText,
-                }"
-              >
+                }">
               </dxo-argument-axis>
-              <dxo-tooltip
-                [enabled]="true"
-                [customizeTooltip]="top10ClinicianDataCustomizeTooltip"
-              ></dxo-tooltip>
+              <dxo-tooltip [enabled]="true" [customizeTooltip]="top10ClinicianDataCustomizeTooltip"></dxo-tooltip>
             </dx-chart>
           </div>
         </div>
@@ -1003,61 +585,25 @@
   </div>
 </div>
 
-<dx-load-panel
-  *ngIf="loadingVisible"
-  #loadPanel
-  shadingColor="rgba(0,0,0,0.4)"
-  [position]="{ of: '#fullpageDiv' }"
-  [container]="'#fullpageDiv'"
-  [(visible)]="loadingVisible"
-  [showIndicator]="true"
-  [showPane]="true"
-  [shading]="true"
-  [hideOnOutsideClick]="false"
->
+<dx-load-panel *ngIf="loadingVisible" #loadPanel shadingColor="rgba(0,0,0,0.4)" [position]="{ of: '#fullpageDiv' }"
+  [container]="'#fullpageDiv'" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true"
+  [hideOnOutsideClick]="false">
 </dx-load-panel>
 
-<dx-load-panel
-  *ngIf="exportLoadingVisible"
-  #loadPanel
-  shadingColor="rgba(0,0,0,0.4)"
-  [position]="{ of: '#fullpageDiv' }"
-  [container]="'#fullpageDiv'"
-  [(visible)]="exportLoadingVisible"
-  [showIndicator]="true"
-  [showPane]="true"
-  [shading]="true"
-  [hideOnOutsideClick]="false"
-  message="Exporting..."
->
+<dx-load-panel *ngIf="exportLoadingVisible" #loadPanel shadingColor="rgba(0,0,0,0.4)"
+  [position]="{ of: '#fullpageDiv' }" [container]="'#fullpageDiv'" [(visible)]="exportLoadingVisible"
+  [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false" message="Exporting...">
 </dx-load-panel>
 
-<dx-popup
-  [(visible)]="insurancePopupVisible"
-  [width]="600"
-  [height]="500"
-  [showTitle]="true"
-  title="Select Insurance"
-  [dragEnabled]="true"
-  [closeOnOutsideClick]="true"
->
+<dx-popup [(visible)]="insurancePopupVisible" [width]="600" [height]="500" [showTitle]="true" title="Select Insurance"
+  [dragEnabled]="true" [closeOnOutsideClick]="true">
   <div *dxTemplate="let data of 'content'" class="popup-content">
-    <dx-data-grid
-      [dataSource]="insuranceDataSource1"
-      [selection]="{ mode: 'multiple' }"
-      [showBorders]="true"
-      [height]="400"
-      (onSelectionChanged)="onInsuranceSelectionChanged($event)"
-      [selectedRowKeys]="insuranceValue"
-    >
+    <dx-data-grid [dataSource]="insuranceDataSource1" [selection]="{ mode: 'multiple' }" [showBorders]="true"
+      [height]="400" (onSelectionChanged)="onInsuranceSelectionChanged($event)" [selectedRowKeys]="insuranceValue">
       <dxo-filter-row [visible]="true" applyFilter="auto"></dxo-filter-row>
 
-      <dxo-pager
-        [visible]="true"
-        [displayMode]="displayMode"
-        [showInfo]="true"
-        [showNavigationButtons]="true"
-      ></dxo-pager>
+      <dxo-pager [visible]="true" [displayMode]="displayMode" [showInfo]="true"
+        [showNavigationButtons]="true"></dxo-pager>
       <dxo-paging [pageSize]="10"></dxo-paging>
       <dxo-load-panel [showPane]="false"></dxo-load-panel>
       <dxo-scrolling mode="virtual"></dxo-scrolling>
@@ -1069,11 +615,6 @@
 </dx-popup>
 
 <!-- Reusable Popup DataGrid -->
-<app-popup-datagrid
-  [(visible)]="gridPopupVisible"
-  [title]="gridPopupTitle"
-  [dataSource]="gridPopupDataSource"
-  [isLoading]="gridPopupLoading"
-  [filterValue]="gridPopupFilterValue"
-  [exportFileName]="gridPopupExportFileName"
-></app-popup-datagrid>
+<app-popup-datagrid [(visible)]="gridPopupVisible" [title]="gridPopupTitle" [dataSource]="gridPopupDataSource"
+  [isLoading]="gridPopupLoading" [filterValue]="gridPopupFilterValue"
+  [exportFileName]="gridPopupExportFileName"></app-popup-datagrid>

@@ -73,10 +73,31 @@ export class MainHomePageComponent implements OnInit, OnDestroy {
     this.chartSize = { width: window.innerWidth * 0.95 };
 
     if (this.chartInstance) {
-      this.chartInstance.option('size', { width: this.chartSize.width });
+      if (this.isZoomedIn('remittanceRejectionChart')) {
+        const targetChart = document.getElementById('remittanceRejectionChart');
+        if (targetChart) {
+          this.remittanceChartSize = {
+            width: Math.floor(targetChart.clientWidth - 20),
+            height: Math.floor(targetChart.clientHeight - 40),
+          };
+          this.chartInstance.option('size', this.remittanceChartSize);
+          this.chartInstance.render();
+        }
+      } else {
+        this.remittanceChartSize = {
+          width: Math.floor(window.innerWidth * 0.95),
+          height: 340,
+        };
+        this.chartInstance.option('size', this.remittanceChartSize);
+        this.chartInstance.render();
+      }
     }
   }
   chartSize = { width: window.innerWidth * 0.95 };
+  remittanceChartSize: { width: number; height: number } = {
+    width: Math.floor(window.innerWidth * 0.95),
+    height: 340,
+  };
 
   pipe = new PercentPipe('en-US');
   insurancePopupVisible = false;
@@ -268,6 +289,7 @@ export class MainHomePageComponent implements OnInit, OnDestroy {
 
   onChartInitialized(e: any) {
     this.chartInstance = e.component;
+    this.chartInstance.option('export.enabled', false);
   }
   ngOnInit(): void {
     setTimeout(() => {
@@ -275,9 +297,117 @@ export class MainHomePageComponent implements OnInit, OnDestroy {
     }, 500);
   }
 
+  // Zoom and Export state
+  zoomedCharts: Set<string> = new Set<string>();
+  exportCharts: { [chartId: string]: boolean } = {};
+  private outsideClickListener: any = null;
+
+  isZoomedIn(chartId: string): boolean {
+    return this.zoomedCharts.has(chartId);
+  }
+
+  isExportEnabled(chartId: string): boolean {
+    return !!this.exportCharts[chartId];
+  }
+
+  zoomChart(chartId: string): void {
+    const allCharts = document.querySelectorAll('.ChartContent');
+    const targetChart = document.getElementById(chartId);
+
+    if (!targetChart) {
+      console.error(`Chart with ID '${chartId}' not found.`);
+      return;
+    }
+
+    if (this.zoomedCharts.has(chartId)) {
+      this.zoomOut(allCharts, targetChart);
+      return;
+    }
+
+    targetChart.classList.add('zoomed-in');
+    this.zoomedCharts.add(chartId);
+    this.exportCharts[chartId] = true;
+
+    allCharts.forEach((chart) => {
+      if (chart.id !== chartId) {
+        chart.classList.add('blurred');
+      }
+    });
+
+    if (chartId === 'remittanceRejectionChart' && this.chartInstance) {
+      setTimeout(() => {
+        const w = Math.floor(targetChart.clientWidth - 20);
+        const h = Math.floor(targetChart.clientHeight - 40);
+        this.remittanceChartSize = { width: w, height: h };
+        this.chartInstance.option('size', this.remittanceChartSize);
+        this.chartInstance.option('export.enabled', true);
+        this.chartInstance.render();
+      }, 50);
+    }
+
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+    }
+
+    this.outsideClickListener = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (
+        !target.closest('.ChartContent') &&
+        !target.closest('.dx-overlay') &&
+        !target.closest('.dx-menu-items-container') &&
+        !target.closest('.dx-export-menu')
+      ) {
+        this.zoomOut(allCharts, targetChart);
+      }
+    };
+
+    setTimeout(() => {
+      if (this.outsideClickListener) {
+        document.body.addEventListener('click', this.outsideClickListener);
+      }
+    }, 0);
+  }
+
+  zoomOut(allCharts: NodeListOf<Element>, targetChart: HTMLElement): void {
+    targetChart.classList.remove('zoomed-in');
+    allCharts.forEach((chart) => chart.classList.remove('blurred'));
+    this.zoomedCharts.delete(targetChart.id);
+    this.exportCharts[targetChart.id] = false;
+
+    if (targetChart.id === 'remittanceRejectionChart' && this.chartInstance) {
+      this.remittanceChartSize = {
+        width: Math.floor(window.innerWidth * 0.95),
+        height: 340,
+      };
+      this.chartInstance.option('size', this.remittanceChartSize);
+      this.chartInstance.option('export.enabled', false);
+      this.chartInstance.render();
+    } else {
+      setTimeout(() => {
+        const chartEl = targetChart.querySelector('dx-chart') || targetChart.querySelector('dx-pie-chart');
+        if (chartEl) {
+          const widget = (window as any).DevExpress?.viz?.dxChart?.getInstance(chartEl)
+            || (window as any).DevExpress?.viz?.dxPieChart?.getInstance(chartEl);
+          if (widget) {
+            widget.render();
+          }
+        }
+      }, 50);
+    }
+
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
+  }
+
   ngOnDestroy(): void {
     this.loadingVisible = false;
     this.exportLoadingVisible = false;
+    if (this.outsideClickListener) {
+      document.body.removeEventListener('click', this.outsideClickListener);
+      this.outsideClickListener = null;
+    }
   }
 
   //===========show filter div by clicking showing div========
