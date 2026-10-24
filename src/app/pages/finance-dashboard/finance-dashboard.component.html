@@ -280,6 +280,7 @@
               [dataSource]="BarChartDataSource"
               (onInitialized)="onChartInitialized($event)"
               (dblclick)="onClaimAnalysisChartDblClick()"
+              (onExporting)="onChartExporting($event, 'claimAnalysisChart', 'Claim Analysis')"
             >
               <dxo-title
                 text="Claim Analysis"
@@ -384,6 +385,7 @@
               [dataSource]="pieChartDatasource"
               (onInitialized)="onAgeingChartInitialized($event)"
               (dblclick)="onInsuranceAgeingChartDblClick()"
+              (onExporting)="onChartExporting($event, 'insuranceAgeingChart', 'Insurance Ageing')"
             >
               <dxo-title
                 text="Insurance Ageing"

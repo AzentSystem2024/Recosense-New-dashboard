@@ -287,8 +287,9 @@
             </div>
             <dx-chart [size]="chartSize" (onInitialized)="onChartInitialized($event)" class="m-2 ps-5 pe-5"
               palette="violet" [dataSource]="RemittanceRejectionPercentDatasource"
-              (dblclick)="onChartDblClick('Remittance % and Paid %')">
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              (dblclick)="onChartDblClick('Remittance % and Paid %')"
+              (onExporting)="onChartExporting($event, 'remittancePaidChart', 'Remittance % and Paid %')">
+              <dxo-export [enabled]="isExportEnabled('remittancePaidChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title class="graphTitle" text="Remittance % and Paid %" hint="" [font]="{
                   size: 20,
                   weight: 700,
@@ -342,12 +343,13 @@
             </div>
 
             <dx-pie-chart class="p-0 m-0" [palette]="['#D97706', '#DC2626']" [dataSource]="CaseTypeRejectionDataSource"
-              (dblclick)="onChartDblClick('Case Wise Revenue %')">
+              (dblclick)="onChartDblClick('Case Wise Revenue %')"
+              (onExporting)="onChartExporting($event, 'chart1', 'Case Wise Revenue %')">
               <dxo-title text="Case Wise Revenue %" hint=""></dxo-title>
 
               <dxo-legend orientation="horizontal" itemTextPosition="right" verticalAlignment="bottom"
                 horizontalAlignment="center" [columnCount]="4"></dxo-legend>
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              <dxo-export [enabled]="isExportEnabled('chart1')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
 
               <dxi-series argumentField="CaseType" valueField="Paid">
                 <dxo-label [visible]="true" position="columns" [customizeText]="customizeLabel">
@@ -366,8 +368,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="ToptenInsuranceRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('Top 10 Insurance')">
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              (dblclick)="onChartDblClick('Top 10 Insurance')"
+              (onExporting)="onChartExporting($event, 'top10InsuranceChart', 'Top 10 Insurance')">
+              <dxo-export [enabled]="isExportEnabled('top10InsuranceChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Insurance" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Insurance" argumentField="InsuranceShortName" valueField="Paid" type="bar"
@@ -402,10 +405,11 @@
             </div>
 
             <dx-chart id="chart" [dataSource]="TopTenFacilityRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('Top 10 Facility')">
+              (dblclick)="onChartDblClick('Top 10 Facility')"
+              (onExporting)="onChartExporting($event, 'facilityChart', 'Top 10 Facility')">
               <dxo-title text="Top 10 Facility" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              <dxo-export [enabled]="isExportEnabled('facilityChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxi-series name="Facility" argumentField="FacilityShortName" valueField="Paid" type="bar"
                 color="#D97706">
                 <dxo-label [visible]="true" format="millions" [customizeText]="MillioncustomizeLabel"
@@ -433,8 +437,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenCodeRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('Top 10 Code')">
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              (dblclick)="onChartDblClick('Top 10 Code')"
+              (onExporting)="onChartExporting($event, 'top10CodeChart', 'Top 10 Code')">
+              <dxo-export [enabled]="isExportEnabled('top10CodeChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Code" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Code" argumentField="CPTCode" valueField="Paid" type="bar" color="#7C3AED">
@@ -467,8 +472,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenDepartmentWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('Top 10 Department')">
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              (dblclick)="onChartDblClick('Top 10 Department')"
+              (onExporting)="onChartExporting($event, 'top10DepartmentChart', 'Top 10 Department')">
+              <dxo-export [enabled]="isExportEnabled('top10DepartmentChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Department" hint=""></dxo-title>
               <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Department" argumentField="Department" valueField="Paid" type="bar" color="#0D9488">
@@ -497,8 +503,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenDoctorWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('Top 10 Clinician')">
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              (dblclick)="onChartDblClick('Top 10 Clinician')"
+              (onExporting)="onChartExporting($event, 'top10DoctorChart', 'Top 10 Clinician')">
+              <dxo-export [enabled]="isExportEnabled('top10DoctorChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Clinician " hint=""></dxo-title>
               <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Clinician" argumentField="ClinicianShortName" valueField="Paid" type="bar"

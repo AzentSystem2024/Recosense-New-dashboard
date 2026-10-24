@@ -269,7 +269,7 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
   }
 
   onChartInitialized(e: any) {
-    this.chartInstance = e.component; // Store reference to the chart
+    this.chartInstance = e.component;
   }
 
   onAgeingChartInitialized(e: any) {
@@ -281,12 +281,169 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
   exportCharts: { [chartId: string]: boolean } = {};
   private outsideClickListener: any = null;
 
+  chartExportOptions = [
+    { id: 'PDF', text: 'PDF' },
+    { id: 'PNG', text: 'PNG' },
+    { id: 'JPEG', text: 'JPEG' },
+    { id: 'SVG', text: 'SVG' },
+    { id: 'PRINT', text: 'Print' },
+  ];
+
+  async exportCurrentChart(e: any, chartId: string, chartTitle: string) {
+    const format = e.itemData?.id || e.id || 'PNG';
+    this.exportLoadingVisible = true;
+    const targetChart = document.getElementById(chartId);
+    const chartEl =
+      (targetChart?.querySelector('dx-chart, dx-pie-chart') as HTMLElement) ||
+      targetChart;
+
+    const filterText = this.getActiveFilterSummary();
+
+    try {
+      await this.service.exportSingleChart(
+        'Finance Dashboard',
+        chartTitle,
+        filterText,
+        chartEl,
+        format,
+      );
+    } catch (err) {
+      console.error('Failed to export chart:', err);
+      notify('Export failed. Please try again.', 'error', 3000);
+    } finally {
+      this.exportLoadingVisible = false;
+    }
+  }
+
   isZoomedIn(chartId: string): boolean {
     return this.zoomedCharts.has(chartId);
   }
 
   isExportEnabled(chartId: string): boolean {
     return !!this.exportCharts[chartId];
+  }
+
+  getActiveFilterSummary(): string {
+    const parts: string[] = [];
+
+    // Search On
+    const searchOnObj = this.SearchOnDatasource?.find(
+      (x: any) => x.ID === this.searchOnvalue,
+    );
+    const searchOnName = searchOnObj ? searchOnObj.Name : this.searchOnvalue;
+    if (searchOnName && String(searchOnName).trim()) {
+      parts.push(`Search On: ${String(searchOnName).trim()}`);
+    }
+
+    // Date Range
+    const fromDate = this.dateForm?.fromdate;
+    const toDate = this.dateForm?.todate;
+    if (fromDate && toDate) {
+      parts.push(`Date: ${fromDate} to ${toDate}`);
+    } else if (fromDate) {
+      parts.push(`From Date: ${fromDate}`);
+    } else if (toDate) {
+      parts.push(`To Date: ${toDate}`);
+    }
+
+    // Date As On
+    const asOnDate = this.dateForm?.AsOnDate;
+    if (asOnDate && String(asOnDate).trim()) {
+      parts.push(`Date As On: ${String(asOnDate).trim()}`);
+    }
+
+    // Encounter Type
+    if (this.encountertypevalue && (Array.isArray(this.encountertypevalue) ? this.encountertypevalue.length > 0 : true)) {
+      const selectedIds = (Array.isArray(this.encountertypevalue) ? this.encountertypevalue : [this.encountertypevalue])
+        .map((v: any) => (typeof v === 'object' && v !== null ? String(v.ID ?? v.id) : String(v)).trim());
+      const encNames = (this.EncountrTypeDatasource || [])
+        .filter((e: any) => selectedIds.includes(String(e.ID).trim()))
+        .map((e: any) => e.Name);
+      if (encNames.length > 0) {
+        parts.push(`Encounter Type: ${encNames.join(', ')}`);
+      } else if (selectedIds.length > 0 && selectedIds[0]) {
+        parts.push(`Encounter Type: ${selectedIds.join(', ')}`);
+      }
+    }
+
+    // Facility
+    if (this.facilityvalue && (Array.isArray(this.facilityvalue) ? this.facilityvalue.length > 0 : true)) {
+      const selectedIds = (Array.isArray(this.facilityvalue) ? this.facilityvalue : [this.facilityvalue])
+        .map((v: any) => (typeof v === 'object' && v !== null ? String(v.ID ?? v.id) : String(v)).trim());
+      const facNames = (this.FacilityDataSource || [])
+        .filter((f: any) => selectedIds.includes(String(f.ID).trim()))
+        .map((f: any) => f.ShortName || f.Name);
+      if (facNames.length > 0) {
+        parts.push(`Facility: ${facNames.join(', ')}`);
+      } else if (selectedIds.length > 0 && selectedIds[0]) {
+        parts.push(`Facility: ${selectedIds.join(', ')}`);
+      }
+    }
+
+    // Department
+    if (this.DepartmentValue && (Array.isArray(this.DepartmentValue) ? this.DepartmentValue.length > 0 : true)) {
+      const selectedIds = (Array.isArray(this.DepartmentValue) ? this.DepartmentValue : [this.DepartmentValue])
+        .map((v: any) => (typeof v === 'object' && v !== null ? String(v.ID ?? v.id) : String(v)).trim());
+      const deptNames = (this.DepartmentDatasource || [])
+        .filter((d: any) => selectedIds.includes(String(d.ID).trim()))
+        .map((d: any) => d.Name);
+      if (deptNames.length > 0) {
+        parts.push(`Department: ${deptNames.join(', ')}`);
+      } else if (selectedIds.length > 0 && selectedIds[0]) {
+        parts.push(`Department: ${selectedIds.join(', ')}`);
+      }
+    }
+
+    // Insurance
+    if (this.insuranceSelectedItems && this.insuranceSelectedItems.length > 0) {
+      const insNames = this.insuranceSelectedItems.map((i: any) => i.Name);
+      if (insNames.length > 0) {
+        parts.push(`Insurance: ${insNames.join(', ')}`);
+      }
+    } else if (this.insuranceValue && (Array.isArray(this.insuranceValue) ? this.insuranceValue.length > 0 : true)) {
+      const selectedIds = (Array.isArray(this.insuranceValue) ? this.insuranceValue : [this.insuranceValue])
+        .map((v: any) => (typeof v === 'object' && v !== null ? String(v.ID ?? v.id) : String(v)).trim());
+      const insNames = (this.insuranceDataSource || [])
+        .filter((i: any) => selectedIds.includes(String(i.ID).trim()))
+        .map((i: any) => i.Name);
+      if (insNames.length > 0) {
+        parts.push(`Insurance: ${insNames.join(', ')}`);
+      } else if (selectedIds.length > 0 && selectedIds[0]) {
+        parts.push(`Insurance: ${selectedIds.join(', ')}`);
+      }
+    }
+
+    return parts.join('\n');
+  }
+
+  async onChartExporting(e: any, chartId: string, chartTitle: string) {
+    if (e.cancel) return;
+    e.cancel = true; // Prevent DevExtreme default export
+
+    this.exportLoadingVisible = true;
+    const targetChart = document.getElementById(chartId);
+    const chartEl =
+      (targetChart?.querySelector('dx-chart, dx-pie-chart') as HTMLElement) ||
+      targetChart ||
+      e.element;
+
+    const filterText = this.getActiveFilterSummary();
+
+    try {
+      await this.service.exportSingleChart(
+        'Finance Dashboard',
+        chartTitle,
+        filterText,
+        chartEl,
+        e.format,
+        e.fileName,
+      );
+    } catch (err) {
+      console.error('Failed to export chart:', err);
+      notify('Export failed. Please try again.', 'error', 3000);
+    } finally {
+      this.exportLoadingVisible = false;
+    }
   }
 
   zoomChart(chartId: string): void {
@@ -331,7 +488,6 @@ export class FinanceDashboardComponent implements OnInit, OnDestroy {
           this.insuranceAgeingChartSize = size;
         }
         instance.option('size', size);
-        instance.option('export.enabled', true);
         instance.render();
       }, 50);
     }

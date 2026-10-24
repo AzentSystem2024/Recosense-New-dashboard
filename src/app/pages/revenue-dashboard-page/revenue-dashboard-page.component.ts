@@ -219,6 +219,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
 
   onChartInitialized(e: any) {
     this.chartInstance = e.component; // Store reference to the chart
+    this.chartInstance.option('export.enabled', false);
   }
   ngOnInit(): void {
     this.get_initial_data();
@@ -305,9 +306,14 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
 
   // Zoom and Export state
   zoomedCharts: Set<string> = new Set<string>();
+  exportCharts: { [chartId: string]: boolean } = {};
 
   isZoomedIn(chartId: string): boolean {
     return this.zoomedCharts.has(chartId);
+  }
+
+  isExportEnabled(chartId: string): boolean {
+    return !!this.exportCharts[chartId];
   }
 
   get isZoomedInChart1(): boolean {
@@ -328,6 +334,116 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
 
   private outsideClickListener: any = null;
 
+  getActiveFilterSummary(): string {
+    const parts: string[] = [];
+
+    // Search On
+    const searchOnObj = this.SearchOnDatasource?.find(
+      (x: any) => x.ID === this.searchOnvalue,
+    );
+    const searchOnName = searchOnObj ? searchOnObj.Name : this.searchOnvalue;
+    if (searchOnName && String(searchOnName).trim()) {
+      parts.push(`Search On: ${String(searchOnName).trim()}`);
+    }
+
+    // Date Range
+    const fromDate = this.dateForm?.fromdate;
+    const toDate = this.dateForm?.todate;
+    if (fromDate && toDate) {
+      parts.push(`Date: ${fromDate} to ${toDate}`);
+    } else if (fromDate) {
+      parts.push(`From Date: ${fromDate}`);
+    } else if (toDate) {
+      parts.push(`To Date: ${toDate}`);
+    }
+
+    // Submission
+    const rejObj = this.RejectionIndexDatasource?.find(
+      (x: any) => x.ID === this.rejectionIndexvalue,
+    );
+    const rejName = rejObj ? rejObj.Name : this.rejectionIndexvalue;
+    if (rejName && String(rejName).trim()) {
+      parts.push(`Submission: ${String(rejName).trim()}`);
+    }
+
+    // Encounter Type
+    if (this.encountertypevalue && this.encountertypevalue.length > 0) {
+      const encNames = (this.EncountrTypeDatasource || [])
+        .filter((e: any) => this.encountertypevalue.includes(e.ID))
+        .map((e: any) => e.Name);
+      if (encNames.length > 0) {
+        parts.push(`Encounter Type: ${encNames.join(', ')}`);
+      }
+    }
+
+    // Facility
+    if (this.facilityvalue && this.facilityvalue.length > 0) {
+      const facNames = (this.FacilityDataSource || [])
+        .filter((f: any) => this.facilityvalue.includes(f.ID))
+        .map((f: any) => f.ShortName || f.Name);
+      if (facNames.length > 0) {
+        parts.push(`Facility: ${facNames.join(', ')}`);
+      }
+    }
+
+    // Department
+    if (this.departmentValue && this.departmentValue.length > 0) {
+      const deptNames = (this.departmentDataSource || [])
+        .filter((d: any) => this.departmentValue.includes(d.ID))
+        .map((d: any) => d.Name);
+      if (deptNames.length > 0) {
+        parts.push(`Department: ${deptNames.join(', ')}`);
+      }
+    }
+
+    // Insurance
+    if (this.insuranceSelectedItems && this.insuranceSelectedItems.length > 0) {
+      const insNames = this.insuranceSelectedItems.map((i: any) => i.Name);
+      if (insNames.length > 0) {
+        parts.push(`Insurance: ${insNames.join(', ')}`);
+      }
+    } else if (this.insuranceValue && this.insuranceValue.length > 0) {
+      const insNames = (this.insuranceDataSource || [])
+        .filter((i: any) => this.insuranceValue.includes(i.ID))
+        .map((i: any) => i.Name);
+      if (insNames.length > 0) {
+        parts.push(`Insurance: ${insNames.join(', ')}`);
+      }
+    }
+
+    return parts.join('\n');
+  }
+
+  async onChartExporting(e: any, chartId: string, chartTitle: string) {
+    if (e.cancel) return;
+    e.cancel = true; // Prevent DevExtreme default export
+
+    this.exportLoadingVisible = true;
+    const targetChart = document.getElementById(chartId);
+    const chartEl =
+      (targetChart?.querySelector('dx-chart, dx-pie-chart') as HTMLElement) ||
+      targetChart ||
+      e.element;
+
+    const filterText = this.getActiveFilterSummary();
+
+    try {
+      await this.service.exportSingleChart(
+        'Revenue Dashboard',
+        chartTitle,
+        filterText,
+        chartEl,
+        e.format,
+        e.fileName,
+      );
+    } catch (err) {
+      console.error('Failed to export chart:', err);
+      notify('Export failed. Please try again.', 'error', 3000);
+    } finally {
+      this.exportLoadingVisible = false;
+    }
+  }
+
   zoomChart(chartId: string): void {
     const allCharts = document.querySelectorAll('.ChartContent'); // Select all chart containers
     const targetChart = document.getElementById(chartId); // Get the chart to zoom
@@ -346,6 +462,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     // Apply zoom-in effect to the target chart
     targetChart.classList.add('zoomed-in');
     this.zoomedCharts.add(chartId);
+    this.exportCharts[chartId] = true;
 
     // Blur other charts
     allCharts.forEach((chart) => {
@@ -360,6 +477,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
         const h = Math.floor(targetChart.clientHeight - 40);
         this.chartSize = { width: w, height: h };
         this.chartInstance.option('size', this.chartSize);
+        this.chartInstance.option('export.enabled', true);
         this.chartInstance.render();
       }, 50);
     }
@@ -395,6 +513,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
     targetChart.querySelector('.close-button')?.remove();
     allCharts.forEach((chart) => chart.classList.remove('blurred'));
     this.zoomedCharts.delete(targetChart.id);
+    this.exportCharts[targetChart.id] = false;
 
     if (targetChart.id === 'remittancePaidChart' && this.chartInstance) {
       this.chartSize = {
@@ -402,6 +521,7 @@ export class RevenueDashboardPageComponent implements OnInit, OnDestroy {
         height: 340,
       };
       this.chartInstance.option('size', this.chartSize);
+      this.chartInstance.option('export.enabled', false);
       this.chartInstance.render();
     } else {
       setTimeout(() => {

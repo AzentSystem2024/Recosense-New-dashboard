@@ -76,7 +76,6 @@
   background-color: var(--base-bg);
   border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: all 0.3s ease;
   z-index: 1;
   position: relative;
 
@@ -87,6 +86,17 @@
 
   dx-chart {
     cursor: pointer;
+  }
+}
+.ChartContent:not(.zoomed-in) {
+  .dxc-export-menu,
+  .dx-export-menu,
+  g.dxc-export-menu,
+  g[class*="export-menu"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 }
 
@@ -141,9 +151,8 @@
   transform: translate(-50%, -50%);
   z-index: 1000;
   width: 75%;
-  height: 55%;
-  max-height: 58vh;
-  min-height: 380px;
+  height: 80%;
+  max-height: 85vh;
   box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
   border: 2px solid var(--border-color);
   background-color: var(--base-bg);
@@ -159,6 +168,17 @@
     flex-shrink: 0;
     position: relative !important;
     z-index: 100;
+  }
+
+  .dxc-export-menu,
+  .dx-export-menu,
+  g.dxc-export-menu,
+  g[class*="export-menu"],
+  [class*="export-menu"] {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 
   dx-chart,

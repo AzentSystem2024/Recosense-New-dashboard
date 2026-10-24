@@ -306,8 +306,9 @@
             </div>
             <dx-chart [size]="remittanceChartSize" (onInitialized)="onChartInitialized($event)" class="m-1 ps-2 pe-2"
               palette="violet" [dataSource]="RemittanceRejectionPercentDatasource"
-              (dblclick)="onChartDblClick('claimData')">
-              <dxo-export [enabled]="isExportEnabled('remittanceRejectionChart')"></dxo-export>
+              (dblclick)="onChartDblClick('claimData')"
+              (onExporting)="onChartExporting($event, 'remittanceRejectionChart', 'Remittance % and Rejection %')">
+              <dxo-export [enabled]="isExportEnabled('remittanceRejectionChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title class="graphTitle" text="Remittance % and Rejection %" hint="" [font]="{
                   size: 20,
                   weight: 700,
@@ -362,8 +363,9 @@
               </div>
             </div>
             <dx-pie-chart class="p-0 m-0" [palette]="['#D97706', '#DC2626']" [dataSource]="CaseTypeRejectionDataSource"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-title text="Case Type Rejection %" hint=""></dxo-title>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'caseTypeChart', 'Encounter Type %')">
+              <dxo-title text="Encounter Type %" hint=""></dxo-title>
               <dxo-legend orientation="horizontal" itemTextPosition="right" verticalAlignment="bottom"
                 horizontalAlignment="center" [columnCount]="4"></dxo-legend>
               <dxi-series argumentField="CaseType" valueField="Rejected">
@@ -371,7 +373,7 @@
                   <dxo-connector [visible]="true"></dxo-connector>
                 </dxo-label>
               </dxi-series>
-              <dxo-export [enabled]="isExportEnabled('caseTypeChart')"></dxo-export>
+              <dxo-export [enabled]="isExportEnabled('caseTypeChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
             </dx-pie-chart>
           </div>
           <!-- <div class="ChartContent draggable" draggable="true" id="chart4"> -->
@@ -385,11 +387,12 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="DenialCategoryRejectionDataSource"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('denialCategoryChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'denialCategoryChart', 'Denial Category Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('denialCategoryChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Denial Category Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
-              <dxi-series name="Category" argumentField="Code" valueField="Rejected" type="bar" color="#FF0000">
+              <dxi-series name="Category" argumentField="Code" valueField="Rejected" type="bar" color="#920000">
                 <dxo-label [visible]="true" format="millions" position="outside" [rotationAngle]="-75"
                   [customizeText]="MillioncustomizeLabel" [backgroundColor]="'transparent'"
                   [border]="{ visible: false, color: '#294730', width: 1 }"
@@ -431,8 +434,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="ToptenInsuranceRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('top10InsuranceChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'top10InsuranceChart', 'Top 10 Insurance Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('top10InsuranceChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Insurance Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Insurance" argumentField="InsuranceShortName" valueField="Rejected" type="bar"
@@ -462,8 +466,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenFacilityRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('top10FacilityChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'top10FacilityChart', 'Top 10 Facility Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('top10FacilityChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Facility Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Facility" argumentField="FacilityShortName" valueField="Rejected" type="bar"
@@ -493,8 +498,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenCodeRejectedDataSource" [rotated]="true"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('top10CodeChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'top10CodeChart', 'Top 10 Code Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('top10CodeChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Code Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="false" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Code" argumentField="CPTCode" valueField="Rejected" type="bar" color="#3B82F6">
@@ -527,8 +533,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenDepartmentWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('top10DepartmentChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'top10DepartmentChart', 'Top 10 Department Wise Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('top10DepartmentChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Department Wise Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Department" argumentField="Department" valueField="Rejected" type="bar" color="#E11D48">
@@ -558,8 +565,9 @@
               </div>
             </div>
             <dx-chart id="chart" [dataSource]="TopTenDoctorWiseRejectedDataSource"
-              (dblclick)="onChartDblClick('denialData')">
-              <dxo-export [enabled]="isExportEnabled('top10DoctorChart')"></dxo-export>
+              (dblclick)="onChartDblClick('denialData')"
+              (onExporting)="onChartExporting($event, 'top10DoctorChart', 'Top 10 Dr Wise Rejected Amount')">
+              <dxo-export [enabled]="isExportEnabled('top10DoctorChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
               <dxo-title text="Top 10 Dr Wise Rejected Amount" hint=""></dxo-title>
               <dxo-legend [visible]="true" verticalAlignment="bottom" horizontalAlignment="center"></dxo-legend>
               <dxi-series name="Clinician" argumentField="ClinicianShortName" valueField="Rejected" type="bar"

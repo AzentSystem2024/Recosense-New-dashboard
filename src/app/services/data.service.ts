@@ -950,6 +950,346 @@ export class DataService {
     });
   }
 
+  // ============== Export Single Chart with Active Filters Text ==============
+  async exportSingleChart(
+    reportTitle: string,
+    chartTitle: string,
+    activeFilterText: string,
+    chartElement: HTMLElement,
+    format: string,
+    fileName?: string,
+  ): Promise<void> {
+    if (!chartElement) {
+      throw new Error('Chart element not found for export');
+    }
+
+    const fmt = (format || 'PNG').toUpperCase();
+    const finalFileName =
+      fileName || `${reportTitle}_${chartTitle}`.replace(/[\s%]+/g, '_');
+    const exportTime = moment().format('DD-MM-YYYY hh:mm:ss A');
+
+    // Parse filter lines (down by down, no 'Active Filters' label)
+    let filterLines: string[] = [];
+    if (Array.isArray(activeFilterText)) {
+      filterLines = activeFilterText;
+    } else if (typeof activeFilterText === 'string') {
+      if (activeFilterText.includes('\n')) {
+        filterLines = activeFilterText.split('\n');
+      } else if (activeFilterText.includes('   |   ')) {
+        filterLines = activeFilterText.split('   |   ');
+      } else if (activeFilterText.includes(' | ')) {
+        filterLines = activeFilterText.split(' | ');
+      } else if (activeFilterText.trim()) {
+        filterLines = [activeFilterText.trim()];
+      }
+    }
+    filterLines = filterLines
+      .map((l) => l.replace(/^Active Filters:\s*/i, '').trim())
+      .filter((l) => l.length > 0);
+
+    // Temporarily hide export menu button inside chartElement
+    const chartExportBtn = chartElement.querySelector(
+      '.dx-export-menu-button',
+    ) as HTMLElement;
+    if (chartExportBtn) chartExportBtn.style.visibility = 'hidden';
+
+    try {
+      // Capture Chart via html2canvas
+      const canvasChart = await html2canvas(chartElement, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        logging: false,
+      });
+
+      // Export based on format
+      if (fmt === 'PDF') {
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        // 1. Report Title (Centered, Bigger & Bolder)
+        pdf.setFontSize(18);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(0, 0, 0);
+        const textWidth =
+          (pdf.getStringUnitWidth(reportTitle) * pdf.getFontSize()) /
+          pdf.internal.scaleFactor;
+        pdf.text(reportTitle, (pageWidth - textWidth) / 2, 13);
+
+        // 2. Chart Subtitle (Centered, Bigger & Bolder)
+        pdf.setFontSize(14);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(30, 41, 59);
+        const chartTitleWidth =
+          (pdf.getStringUnitWidth(chartTitle) * pdf.getFontSize()) /
+          pdf.internal.scaleFactor;
+        pdf.text(chartTitle, (pageWidth - chartTitleWidth) / 2, 21);
+
+        let yPos = 28;
+
+        // 3. Active Filters Text (Down by down, No Box, No 'Active Filters' label)
+        if (filterLines.length > 0) {
+          pdf.setFontSize(11);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(15, 23, 42);
+
+          const lineSpacing = 5.5; // mm per line
+          for (const line of filterLines) {
+            const splitLines = pdf.splitTextToSize(line, pageWidth - 24);
+            pdf.text(splitLines, 12, yPos);
+            yPos += splitLines.length * lineSpacing;
+          }
+          yPos += 3;
+        }
+
+        // 4. Chart Image
+        const chartImgData = canvasChart.toDataURL('image/jpeg', 0.95);
+        const chartProps = pdf.getImageProperties(chartImgData);
+        let chartW = pageWidth - 20;
+        let chartH = (chartProps.height * chartW) / chartProps.width;
+
+        const remainingH = pageHeight - 15 - yPos;
+        if (chartH > remainingH) {
+          chartH = remainingH;
+          chartW = (chartProps.width * chartH) / chartProps.height;
+        }
+        const chartX = (pageWidth - chartW) / 2;
+        pdf.addImage(chartImgData, 'JPEG', chartX, yPos, chartW, chartH);
+
+        // 5. Footer Timestamp
+        pdf.setFontSize(8);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(`Exported on: ${exportTime}`, 10, pageHeight - 5);
+
+        pdf.save(`${finalFileName}.pdf`);
+      } else if (fmt === 'PNG' || fmt === 'JPEG' || fmt === 'JPG') {
+        const isPng = fmt === 'PNG';
+        const mime = isPng ? 'image/png' : 'image/jpeg';
+        const ext = isPng ? 'png' : 'jpeg';
+
+        // Always pure white background
+        const bgColor = '#ffffff';
+        const titleColor = '#000000';
+        const subtitleColor = '#1e293b';
+        const filterTextColor = '#0f172a';
+
+        const margin = 24;
+        const titleH = 38;
+        const subtitleH = 28;
+        const filterLineH = 26;
+
+        const chartW = canvasChart.width;
+        const totalW = chartW + margin * 2;
+
+        // Wrap each filter line if too long
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d')!;
+        tempCtx.font = 'bold 16px Arial, sans-serif';
+        const maxTextW = totalW - margin * 2;
+
+        const renderedLines: string[] = [];
+        for (const fLine of filterLines) {
+          const words = fLine.split(' ');
+          let cur = '';
+          for (const w of words) {
+            const test = cur ? `${cur} ${w}` : w;
+            if (tempCtx.measureText(test).width > maxTextW) {
+              if (cur) renderedLines.push(cur);
+              cur = w;
+            } else {
+              cur = test;
+            }
+          }
+          if (cur) renderedLines.push(cur);
+        }
+
+        const filterSectionH = renderedLines.length * filterLineH + 8;
+        const footerH = 30;
+        const gap = 16;
+
+        const totalH =
+          margin +
+          titleH +
+          subtitleH +
+          filterSectionH +
+          gap +
+          canvasChart.height +
+          gap +
+          footerH +
+          margin;
+
+        const combinedCanvas = document.createElement('canvas');
+        combinedCanvas.width = totalW;
+        combinedCanvas.height = totalH;
+        const ctx = combinedCanvas.getContext('2d')!;
+
+        // 1. Background (Always White)
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // 2. Title (Centered, Bigger & Bolder)
+        ctx.fillStyle = titleColor;
+        ctx.font = 'bold 28px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(reportTitle, totalW / 2, margin + 26);
+
+        // 3. Subtitle (Chart Name, Centered, Bigger & Bolder)
+        ctx.fillStyle = subtitleColor;
+        ctx.font = 'bold 20px Arial, sans-serif';
+        ctx.fillText(chartTitle, totalW / 2, margin + titleH + 20);
+
+        // 4. Filter Lines (Down by down, No Box, Bigger & Bolder)
+        const filterStartY = margin + titleH + subtitleH + 10;
+        ctx.fillStyle = filterTextColor;
+        ctx.font = 'bold 16px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        renderedLines.forEach((line, idx) => {
+          ctx.fillText(line, margin, filterStartY + (idx + 1) * filterLineH);
+        });
+
+        // 5. Chart
+        const chartY = filterStartY + filterSectionH + gap;
+        ctx.drawImage(canvasChart, margin, chartY);
+
+        // 6. Footer
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(`Exported on: ${exportTime}`, margin, totalH - margin);
+
+        await new Promise<void>((res) => {
+          combinedCanvas.toBlob(
+            (blob) => {
+              if (blob) {
+                saveAs(blob, `${finalFileName}.${ext}`);
+              }
+              res();
+            },
+            mime,
+            0.95,
+          );
+        });
+      } else if (fmt === 'SVG') {
+        const bgColor = '#ffffff';
+        const titleColor = '#000000';
+        const subtitleColor = '#1e293b';
+        const filterTextColor = '#0f172a';
+
+        const margin = 24;
+        const titleH = 38;
+        const subtitleH = 28;
+        const filterLineH = 26;
+
+        const chartW = canvasChart.width;
+        const totalW = chartW + margin * 2;
+
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d')!;
+        tempCtx.font = 'bold 16px Arial, sans-serif';
+        const maxTextW = totalW - margin * 2;
+
+        const renderedLines: string[] = [];
+        for (const fLine of filterLines) {
+          const words = fLine.split(' ');
+          let cur = '';
+          for (const w of words) {
+            const test = cur ? `${cur} ${w}` : w;
+            if (tempCtx.measureText(test).width > maxTextW) {
+              if (cur) renderedLines.push(cur);
+              cur = w;
+            } else {
+              cur = test;
+            }
+          }
+          if (cur) renderedLines.push(cur);
+        }
+
+        const filterSectionH = renderedLines.length * filterLineH + 8;
+        const footerH = 30;
+        const gap = 16;
+        const totalH =
+          margin +
+          titleH +
+          subtitleH +
+          filterSectionH +
+          gap +
+          canvasChart.height +
+          gap +
+          footerH +
+          margin;
+
+        const filterStartY = margin + titleH + subtitleH + 10;
+        const chartY = filterStartY + filterSectionH + gap;
+        const chartDataUrl = canvasChart.toDataURL('image/png');
+
+        const svgLines = renderedLines
+          .map(
+            (l, idx) =>
+              `<text x="${margin}" y="${filterStartY + (idx + 1) * filterLineH}" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="${filterTextColor}">${l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`,
+          )
+          .join('\n');
+
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
+  <rect width="100%" height="100%" fill="${bgColor}"/>
+  <text x="${totalW / 2}" y="${margin + 26}" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="${titleColor}">${reportTitle}</text>
+  <text x="${totalW / 2}" y="${margin + titleH + 20}" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="${subtitleColor}">${chartTitle}</text>
+  ${svgLines}
+  <image href="${chartDataUrl}" x="${margin}" y="${chartY}" width="${canvasChart.width}" height="${canvasChart.height}"/>
+  <text x="${margin}" y="${totalH - margin}" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748b">Exported on: ${exportTime}</text>
+</svg>`;
+
+        const blob = new Blob([svgContent], {
+          type: 'image/svg+xml;charset=utf-8',
+        });
+        saveAs(blob, `${finalFileName}.svg`);
+      } else if (fmt === 'PRINT') {
+        const printWindow = window.open('', '_blank');
+        if (printWindow) {
+          const chartDataUrl = canvasChart.toDataURL('image/png');
+          const filterHtml = filterLines
+            .map(
+              (l) =>
+                `<div style="margin: 4px 0; font-weight: bold; font-size: 15px;">${l}</div>`,
+            )
+            .join('');
+
+          printWindow.document.write(`
+            <html>
+              <head>
+                <title>${reportTitle} - ${chartTitle}</title>
+                <style>
+                  body { font-family: Arial, sans-serif; margin: 20px; background: #ffffff; color: #0f172a; }
+                  .title { font-size: 24px; font-weight: bold; text-align: center; margin-bottom: 4px; color: #000000; }
+                  .subtitle { font-size: 18px; font-weight: bold; text-align: center; color: #1e293b; margin-bottom: 16px; }
+                  .filter-section { color: #0f172a; text-align: left; margin: 0 auto 16px auto; max-width: 95%; line-height: 1.6; }
+                  img { display: block; margin: 10px auto; max-width: 100%; }
+                  .footer { font-size: 12px; font-weight: bold; text-align: left; color: #64748b; margin-top: 16px; }
+                </style>
+              </head>
+              <body>
+                <div class="title">${reportTitle}</div>
+                <div class="subtitle">${chartTitle}</div>
+                <div class="filter-section">${filterHtml}</div>
+                <img src="${chartDataUrl}" />
+                <div class="footer">Exported on: ${exportTime}</div>
+              </body>
+            </html>
+          `);
+          printWindow.document.close();
+          printWindow.focus();
+          setTimeout(() => {
+            printWindow.print();
+            printWindow.close();
+          }, 250);
+        }
+      }
+    } finally {
+      if (chartExportBtn) chartExportBtn.style.visibility = '';
+    }
+  }
+
   //DENIAL EXPORT
 
   get_Denial_Dashboard_Export_Data(
