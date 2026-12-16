@@ -267,11 +267,23 @@
         <div class="d-flex gap-1">
           <div class="ChartContent" id="claimAnalysisChart">
             <div style="position: relative; width: 100%">
-              <div style="position: absolute; top: 4px; z-index: 20"
-                [style.right]="isZoomedIn('claimAnalysisChart') ? '50px' : '8px'">
-                <dx-button [icon]="isZoomedIn('claimAnalysisChart') ? 'collapse' : 'expandform'"
-                  [hint]="isZoomedIn('claimAnalysisChart') ? 'Zoom out' : 'Zoom in'" type="normal"
-                  (onClick)="zoomChart('claimAnalysisChart')" class="expand-btn"></dx-button>
+              <div
+                style="position: absolute; top: 4px; z-index: 20"
+                [style.right]="
+                  isZoomedIn('claimAnalysisChart') ? '50px' : '8px'
+                "
+              >
+                <dx-button
+                  [icon]="
+                    isZoomedIn('claimAnalysisChart') ? 'collapse' : 'expandform'
+                  "
+                  [hint]="
+                    isZoomedIn('claimAnalysisChart') ? 'Zoom out' : 'Zoom in'
+                  "
+                  type="normal"
+                  (onClick)="zoomChart('claimAnalysisChart')"
+                  class="expand-btn"
+                ></dx-button>
               </div>
             </div>
             <dx-chart
@@ -280,7 +292,9 @@
               [dataSource]="BarChartDataSource"
               (onInitialized)="onChartInitialized($event)"
               (dblclick)="onClaimAnalysisChartDblClick()"
-              (onExporting)="onChartExporting($event, 'claimAnalysisChart', 'Claim Analysis')"
+              (onExporting)="
+                onChartExporting($event, 'claimAnalysisChart', 'Claim Analysis')
+              "
             >
               <dxo-title
                 text="Claim Analysis"
@@ -362,7 +376,11 @@
                 [enabled]="true"
                 [customizeTooltip]="barChartcustomizeTooltip"
               ></dxo-tooltip>
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              <dxo-export
+                [enabled]="true"
+                [formats]="['PNG', 'PDF', 'JPEG', 'SVG']"
+                [printingEnabled]="true"
+              ></dxo-export>
             </dx-chart>
           </div>
         </div>
@@ -372,11 +390,25 @@
         <div class="d-flex gap-1 p-0 m-0">
           <div class="ChartContent text-center" id="insuranceAgeingChart">
             <div style="position: relative; width: 100%">
-              <div style="position: absolute; top: 4px; z-index: 20"
-                [style.right]="isZoomedIn('insuranceAgeingChart') ? '50px' : '8px'">
-                <dx-button [icon]="isZoomedIn('insuranceAgeingChart') ? 'collapse' : 'expandform'"
-                  [hint]="isZoomedIn('insuranceAgeingChart') ? 'Zoom out' : 'Zoom in'" type="normal"
-                  (onClick)="zoomChart('insuranceAgeingChart')" class="expand-btn"></dx-button>
+              <div
+                style="position: absolute; top: 4px; z-index: 20"
+                [style.right]="
+                  isZoomedIn('insuranceAgeingChart') ? '50px' : '8px'
+                "
+              >
+                <dx-button
+                  [icon]="
+                    isZoomedIn('insuranceAgeingChart')
+                      ? 'collapse'
+                      : 'expandform'
+                  "
+                  [hint]="
+                    isZoomedIn('insuranceAgeingChart') ? 'Zoom out' : 'Zoom in'
+                  "
+                  type="normal"
+                  (onClick)="zoomChart('insuranceAgeingChart')"
+                  class="expand-btn"
+                ></dx-button>
               </div>
             </div>
             <dx-chart
@@ -385,7 +417,13 @@
               [dataSource]="pieChartDatasource"
               (onInitialized)="onAgeingChartInitialized($event)"
               (dblclick)="onInsuranceAgeingChartDblClick()"
-              (onExporting)="onChartExporting($event, 'insuranceAgeingChart', 'Insurance Ageing')"
+              (onExporting)="
+                onChartExporting(
+                  $event,
+                  'insuranceAgeingChart',
+                  'Insurance Ageing'
+                )
+              "
             >
               <dxo-title
                 text="Insurance Ageing"
@@ -433,7 +471,11 @@
                 [enabled]="true"
                 [customizeTooltip]="customizeTooltip"
               ></dxo-tooltip>
-              <dxo-export [enabled]="true" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
+              <dxo-export
+                [enabled]="true"
+                [formats]="['PNG', 'PDF', 'JPEG', 'SVG']"
+                [printingEnabled]="true"
+              ></dxo-export>
             </dx-chart>
           </div>
         </div>
@@ -441,6 +483,7 @@
     </div>
   </div>
 </div>
+
 <dx-load-panel
   *ngIf="loadingVisible"
   #loadPanel

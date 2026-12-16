@@ -1,6 +1,6 @@
-import { environment } from '../environments/environment';
+import { getAppConfig } from '../app/config/app-config';
 
-const API_BASE_URL = environment.LMS_API_BASE_URL;
+const API_BASE_URL = getAppConfig().LMS_API_BASE_URL;
 
 ///////////////////////API/////////////////////////////////////////////
 

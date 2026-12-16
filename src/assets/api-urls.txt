@@ -1,0 +1,12 @@
+# API Base URLs Reference
+# This file does not affect the application.
+# Copy the desired LMS_API_BASE_URL into assets/local.json (local) or assets/prod.json (production).
+
+# Production / DiligenzIT:
+# http://dashboardapi.diligenzit.com/api/
+
+# Local / Internal Server:
+# http://192.168.60.167/dashboardapi/api/
+
+# BH Production:
+# https://apiccrcmdashboard.bh.com/api/
