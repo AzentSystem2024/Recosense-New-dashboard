@@ -23,13 +23,14 @@ $theme-mode: null !default;
 
 @use "sass:math";
 @use "sass:color";
+@use "sass:meta";
 
 :root {
-  --dark-warning-color: #{darken(adjust-hue($base-warning, -12), 3.73)};
+  --dark-warning-color: #{color.adjust(color.adjust($base-warning, $hue: -12deg), $lightness: -3.73%)};
   --typography-bg: var(--base-bg);
 
-  @if variable-exists("base-typography-bg") {
-    --typography-bg: #{darken($base-bg, 6)};
+  @if meta.variable-exists("base-typography-bg") {
+    --typography-bg: #{color.adjust($base-bg, $lightness: -6%)};
   }
 
   --side-panel-min-width: 48px;
@@ -40,8 +41,8 @@ $theme-mode: null !default;
   --toolbar-vertical-padding: 16px;
   --toolbar-margin-bottom: var(--content-padding);
   --base-bg: #{$base-bg};
-  --base-bg-darken-5: #{darken($base-bg, 5)};
-  --base-bg-darken-4: #{darken($base-bg, 4)};
+  --base-bg-darken-5: #{color.adjust($base-bg, $lightness: -5%)};
+  --base-bg-darken-4: #{color.adjust($base-bg, $lightness: -4%)};
   --side-panel-background: var(--base-bg-darken-5);
   --card-background: var(--base-bg);
   --calendar-width: 292px;
@@ -74,7 +75,7 @@ $theme-mode: null !default;
   --texteditor-label-color: #{$texteditor-label-color};
   --base-text-color-alpha: #{rgba(
       $base-text-color,
-      alpha($base-text-color) * 0.7
+      color.alpha($base-text-color) * 0.7
     )};
   --toolbar-height: #{toolbar_sizes.$fluent-toolbar-height};
   --filled-texteditor-input-horizontal-padding: #{$fluent-field-value-horizontal-padding};

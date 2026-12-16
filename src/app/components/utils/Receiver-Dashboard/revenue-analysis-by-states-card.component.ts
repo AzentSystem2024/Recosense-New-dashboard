@@ -15,10 +15,11 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'revenue-analysis-by-states-card',
-  templateUrl: './revenue-analysis-by-states-card.component.html',
-  styleUrls: ['./revenue-analysis-by-states-card.component.scss'],
-  providers: [DataService],
+    selector: 'revenue-analysis-by-states-card',
+    templateUrl: './revenue-analysis-by-states-card.component.html',
+    styleUrls: ['./revenue-analysis-by-states-card.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class RevenueAnalysisByStatesCardComponent implements OnInit, OnDestroy {
   private subscription: Subscription;

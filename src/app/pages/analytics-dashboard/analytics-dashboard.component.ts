@@ -15,9 +15,10 @@ import { ConversionCardModule } from 'src/app/components/utils/Home-Funnel-Chart
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 
 @Component({
-  templateUrl: './analytics-dashboard.component.html',
-  styleUrls: ['./analytics-dashboard.component.scss'],
-  providers: [DataService],
+    templateUrl: './analytics-dashboard.component.html',
+    styleUrls: ['./analytics-dashboard.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class AnalyticsDashboardComponent implements OnInit {
   parentMessage = 'Message from parent';

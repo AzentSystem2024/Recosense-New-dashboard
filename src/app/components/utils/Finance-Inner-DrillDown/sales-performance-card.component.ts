@@ -16,10 +16,11 @@ import { Subscription } from 'rxjs';
 
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'sales-performance-card',
-  templateUrl: './sales-performance-card.component.html',
-  styleUrls: ['./sales-performance-card.component.scss'],
-  providers: [DataService],
+    selector: 'sales-performance-card',
+    templateUrl: './sales-performance-card.component.html',
+    styleUrls: ['./sales-performance-card.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class SalesPerformanceCardComponent implements OnInit, OnDestroy {
   private subscription: Subscription;

@@ -1,3 +1,4 @@
+import { Palette } from 'devextreme/common/charts';
 import {
   Component,
   NgModule,
@@ -29,10 +30,11 @@ import { exportWidgets } from 'devextreme/viz/export';
 import { Subscription } from 'rxjs';
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'opportunity-tile',
-  templateUrl: 'opportunity-tile.component.html',
-  styleUrls: ['./opportunity-tile.component.scss'],
-  providers: [DataService],
+    selector: 'opportunity-tile',
+    templateUrl: 'opportunity-tile.component.html',
+    styleUrls: ['./opportunity-tile.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class OpportunityTileComponent implements OnInit, OnDestroy {
   @ViewChild(DxChartComponent, { static: false }) chart: DxChartComponent;
@@ -52,7 +54,7 @@ export class OpportunityTileComponent implements OnInit, OnDestroy {
   isLoggedIn2: any = false;
 
   Pie_Chart_title = 'Top 10 Denials';
-  Pie_Chart_palette = ' soft';
+  Pie_Chart_palette: Palette = 'Soft';
   pies: any;
   tagsData: any;
   chartSeries = [

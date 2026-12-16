@@ -15,10 +15,11 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'contact-status',
-  templateUrl: './contact-status.component.html',
-  styleUrls: ['./contact-status.component.scss'],
-  providers: [DataService],
+    selector: 'contact-status',
+    templateUrl: './contact-status.component.html',
+    styleUrls: ['./contact-status.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class ContactStatusComponent implements OnInit, OnDestroy {
   private subscription: Subscription;

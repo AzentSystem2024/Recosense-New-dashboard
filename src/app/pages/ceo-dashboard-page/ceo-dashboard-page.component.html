@@ -440,7 +440,7 @@
           <div class="ChartContent text-center">
             <dx-pie-chart
               class="p-0 m-0"
-              palette="bright"
+              palette="Bright"
               [dataSource]="CaseTypeWiseRatioDatasource"
             >
               <dxo-title text="IP/DC vs OP Volume " hint=""></dxo-title>
@@ -468,7 +468,7 @@
           <div class="ChartContent text-center">
             <dx-pie-chart
               class="p-0 m-0"
-              palette="bright"
+              palette="Bright"
               [dataSource]="IPVolume"
             >
               <dxo-title text="IP Volume " hint=""></dxo-title>
@@ -836,7 +836,7 @@
   [showTitle]="true"
   title="Select Insurance"
   [dragEnabled]="true"
-  [closeOnOutsideClick]="true"
+  [hideOnOutsideClick]="true"
 >
   <div *dxTemplate="let data of 'content'" class="popup-content">
     <dx-data-grid

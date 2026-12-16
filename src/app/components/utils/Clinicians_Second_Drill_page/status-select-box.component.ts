@@ -1,3 +1,4 @@
+import { Palette } from 'devextreme/common/charts';
 import {
   Component,
   EventEmitter,
@@ -21,10 +22,11 @@ import { Router } from '@angular/router';
 import { BrowserModule } from '@angular/platform-browser';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'status-select-box',
-  templateUrl: 'status-select-box.component.html',
-  styleUrls: ['./status-select-box.component.scss'],
-  providers: [DataService],
+    selector: 'status-select-box',
+    templateUrl: 'status-select-box.component.html',
+    styleUrls: ['./status-select-box.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class StatusSelectBoxComponent implements OnInit {
   loadIndicatorVisible = false;
@@ -51,9 +53,9 @@ export class StatusSelectBoxComponent implements OnInit {
   denialcode1 = false;
 
   left_title: 'TOP 10 PAID CPT';
-  left_palette: 'soft';
+  left_palette: Palette = 'Soft';
   right_title: 'TOP 10 DENIED CPT';
-  right_palette: 'soft';
+  right_palette: Palette = 'Soft';
   vibleExportBtn: boolean = true;
   selectedFormat: any | undefined;
   sessiondata: any;

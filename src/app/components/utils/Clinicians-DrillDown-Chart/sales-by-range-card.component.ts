@@ -14,10 +14,11 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 @Component({
-  selector: 'sales-by-range-card',
-  templateUrl: './sales-by-range-card.component.html',
-  styleUrls: ['./sales-by-range-card.component.scss'],
-  providers: [DataService],
+    selector: 'sales-by-range-card',
+    templateUrl: './sales-by-range-card.component.html',
+    styleUrls: ['./sales-by-range-card.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class SalesByRangeCardComponent implements OnInit {
   buttonText = 'Send';
@@ -71,7 +72,7 @@ export class SalesByRangeCardComponent implements OnInit {
     return [
       {
         title: 'Denials',
-        palette: 'soft',
+        palette: 'Soft',
         dataSource: data,
       },
     ];

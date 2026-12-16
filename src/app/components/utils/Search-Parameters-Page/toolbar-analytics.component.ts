@@ -32,9 +32,10 @@ import { Router } from '@angular/router';
 import { SharedService } from 'src/app/services/shared.service';
 import { Subscription } from 'rxjs';
 @Component({
-  selector: 'toolbar-analytics',
-  templateUrl: './toolbar-analytics.component.html',
-  styleUrls: ['./toolbar-analytics.component.scss'],
+    selector: 'toolbar-analytics',
+    templateUrl: './toolbar-analytics.component.html',
+    styleUrls: ['./toolbar-analytics.component.scss'],
+    standalone: false
 })
 export class ToolbarAnalyticsComponent implements OnInit, OnDestroy {
   @Input() selectedItems: Array<number>;

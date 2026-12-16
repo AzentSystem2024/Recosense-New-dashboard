@@ -42,21 +42,22 @@ import { SharedService } from 'src/app/services/shared.service';
 import { DxTagBoxTypes } from 'devextreme-angular/ui/tag-box';
 import DataSource from 'devextreme/data/data_source';
 @Component({
-  selector: 'app-auth-dashboard-page',
-  templateUrl: './auth-dashboard-page.component.html',
-  styleUrls: ['./auth-dashboard-page.component.scss'],
-  animations: [
-    trigger('toggleRows', [
-      transition(':enter', [
-        style({ height: '0', opacity: 0 }),
-        animate('300ms ease-out', style({ height: '*', opacity: 1 })),
-      ]),
-      transition(':leave', [
-        style({ height: '*', opacity: 1 }),
-        animate('300ms ease-in', style({ height: '0', opacity: 0 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-auth-dashboard-page',
+    templateUrl: './auth-dashboard-page.component.html',
+    styleUrls: ['./auth-dashboard-page.component.scss'],
+    animations: [
+        trigger('toggleRows', [
+            transition(':enter', [
+                style({ height: '0', opacity: 0 }),
+                animate('300ms ease-out', style({ height: '*', opacity: 1 })),
+            ]),
+            transition(':leave', [
+                style({ height: '*', opacity: 1 }),
+                animate('300ms ease-in', style({ height: '0', opacity: 0 })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class AuthDashboardPageComponent implements OnInit, OnDestroy {
   @ViewChild('payerTagBox', { static: false }) payerTagBox: any;

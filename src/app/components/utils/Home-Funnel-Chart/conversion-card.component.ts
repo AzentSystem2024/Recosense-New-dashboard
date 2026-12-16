@@ -18,10 +18,11 @@ import { Location } from '@angular/common';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 @Component({
-  selector: 'conversion-card',
-  templateUrl: 'conversion-card.component.html',
-  styleUrls: ['./conversion-card.component.scss'],
-  providers: [DatePipe],
+    selector: 'conversion-card',
+    templateUrl: 'conversion-card.component.html',
+    styleUrls: ['./conversion-card.component.scss'],
+    providers: [DatePipe],
+    standalone: false
 })
 export class ConversionCardComponent implements OnInit, OnDestroy {
   private subscription: Subscription;

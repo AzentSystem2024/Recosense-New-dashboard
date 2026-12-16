@@ -42,21 +42,22 @@ import { DxTagBoxTypes } from 'devextreme-angular/ui/tag-box';
 import DataSource from 'devextreme/data/data_source';
 
 @Component({
-  selector: 'app-finance-dashboard',
-  templateUrl: './finance-dashboard.component.html',
-  styleUrls: ['./finance-dashboard.component.scss'],
-  animations: [
-    trigger('toggleRows', [
-      transition(':enter', [
-        style({ height: '0', opacity: 0 }),
-        animate('300ms ease-out', style({ height: '*', opacity: 1 })),
-      ]),
-      transition(':leave', [
-        style({ height: '*', opacity: 1 }),
-        animate('300ms ease-in', style({ height: '0', opacity: 0 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-finance-dashboard',
+    templateUrl: './finance-dashboard.component.html',
+    styleUrls: ['./finance-dashboard.component.scss'],
+    animations: [
+        trigger('toggleRows', [
+            transition(':enter', [
+                style({ height: '0', opacity: 0 }),
+                animate('300ms ease-out', style({ height: '*', opacity: 1 })),
+            ]),
+            transition(':leave', [
+                style({ height: '*', opacity: 1 }),
+                animate('300ms ease-in', style({ height: '0', opacity: 0 })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class FinanceDashboardComponent implements OnInit, OnDestroy {
   @ViewChild('insuranceTagBox', { static: false }) insuranceTagBox: any;

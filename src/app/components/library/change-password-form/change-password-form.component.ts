@@ -40,9 +40,10 @@ import { CustomReuseStrategy } from 'src/app/State-Management/custom-reuse-strat
 import { Location } from '@angular/common';
 
 @Component({
-  selector: 'app-change-password-form',
-  templateUrl: './change-password-form.component.html',
-  styleUrls: ['./change-password-form.component.scss'],
+    selector: 'app-change-password-form',
+    templateUrl: './change-password-form.component.html',
+    styleUrls: ['./change-password-form.component.scss'],
+    standalone: false
 })
 export class ChangePasswordFormComponent implements OnInit {
   @ViewChild('validationGroup', { static: true })

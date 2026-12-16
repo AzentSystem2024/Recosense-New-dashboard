@@ -18,9 +18,10 @@ import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 import { ContactStatusModule } from 'src/app/components/utils/Clinicians-Dashboard/contact-status.component';
 
 @Component({
-  selector: 'password-text-box',
-  templateUrl: 'password-text-box.component.html',
-  styles: [],
+    selector: 'password-text-box',
+    templateUrl: 'password-text-box.component.html',
+    styles: [],
+    standalone: false
 })
 export class PasswordTextBoxComponent {
   @ViewChild('validator', { static: true }) validator: DxValidatorComponent;

@@ -39,21 +39,22 @@ import notify from 'devextreme/ui/notify';
 import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
-  selector: 'app-auth-dashboard-operation',
-  templateUrl: './auth-dashboard-operation.component.html',
-  styleUrls: ['./auth-dashboard-operation.component.scss'],
-  animations: [
-    trigger('toggleRows', [
-      transition(':enter', [
-        style({ height: '0', opacity: 0 }),
-        animate('300ms ease-out', style({ height: '*', opacity: 1 })),
-      ]),
-      transition(':leave', [
-        style({ height: '*', opacity: 1 }),
-        animate('300ms ease-in', style({ height: '0', opacity: 0 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-auth-dashboard-operation',
+    templateUrl: './auth-dashboard-operation.component.html',
+    styleUrls: ['./auth-dashboard-operation.component.scss'],
+    animations: [
+        trigger('toggleRows', [
+            transition(':enter', [
+                style({ height: '0', opacity: 0 }),
+                animate('300ms ease-out', style({ height: '*', opacity: 1 })),
+            ]),
+            transition(':leave', [
+                style({ height: '*', opacity: 1 }),
+                animate('300ms ease-in', style({ height: '0', opacity: 0 })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class AuthDashboardOperationComponent implements OnInit, OnDestroy {
   @ViewChild(DxDataGridComponent, { static: true })

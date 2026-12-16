@@ -286,7 +286,7 @@
               </div>
             </div>
             <dx-chart [size]="chartSize" (onInitialized)="onChartInitialized($event)" class="m-2 ps-5 pe-5"
-              palette="violet" [dataSource]="RemittanceRejectionPercentDatasource"
+              palette="Violet" [dataSource]="RemittanceRejectionPercentDatasource"
               (dblclick)="onChartDblClick('Remittance % and Paid %')"
               (onExporting)="onChartExporting($event, 'remittancePaidChart', 'Remittance % and Paid %')">
               <dxo-export [enabled]="isExportEnabled('remittancePaidChart')" [formats]="['PNG', 'PDF', 'JPEG', 'SVG']" [printingEnabled]="true"></dxo-export>
@@ -540,7 +540,7 @@
 </dx-load-panel>
 
 <dx-popup [(visible)]="insurancePopupVisible" [width]="600" [height]="500" [showTitle]="true" title="Select Insurance"
-  [dragEnabled]="true" [closeOnOutsideClick]="true">
+  [dragEnabled]="true" [hideOnOutsideClick]="true">
   <div *dxTemplate="let data of 'content'" class="popup-content">
     <dx-data-grid [dataSource]="insuranceDataSource1" [selection]="{ mode: 'multiple' }" [showBorders]="true"
       [height]="400" (onSelectionChanged)="onInsuranceSelectionChanged($event)" [selectedRowKeys]="insuranceValue">

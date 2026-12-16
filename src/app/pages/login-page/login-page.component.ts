@@ -18,9 +18,10 @@ import { CustomReuseStrategy } from 'src/app/State-Management/custom-reuse-strat
 import { SharedService } from 'src/app/services/shared.service';
 
 @Component({
-  selector: 'app-login-page',
-  templateUrl: './login-page.component.html',
-  styleUrls: ['./login-page.component.scss'],
+    selector: 'app-login-page',
+    templateUrl: './login-page.component.html',
+    styleUrls: ['./login-page.component.scss'],
+    standalone: false
 })
 export class LoginPageComponent {
   loginpage = {

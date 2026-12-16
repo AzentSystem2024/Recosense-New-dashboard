@@ -1,3 +1,4 @@
+import { Palette } from 'devextreme/common/charts';
 import { Component, NgModule, Input, OnInit, OnDestroy } from '@angular/core';
 import { CardAnalyticsModule } from '../../library/card-analytics/card-analytics.component';
 import { DxDataGridModule } from 'devextreme-angular/ui/data-grid';
@@ -16,10 +17,11 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'revenue-analysis-card',
-  templateUrl: './revenue-analysis-card.component.html',
-  styleUrls: ['./revenue-analysis-card.component.scss'],
-  providers: [DataService],
+    selector: 'revenue-analysis-card',
+    templateUrl: './revenue-analysis-card.component.html',
+    styleUrls: ['./revenue-analysis-card.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class RevenueAnalysisCardComponent implements OnInit, OnDestroy {
   private subscription: Subscription;
@@ -44,7 +46,7 @@ export class RevenueAnalysisCardComponent implements OnInit, OnDestroy {
   opportunitiesDatatoolbar: any;
 
   Pie_Chart_title = ' Insurance Ageing';
-  Pie_Chart_palette = 'soft';
+  Pie_Chart_palette: Palette = 'Soft';
   vibleExportBtn: boolean = true;
   selectedFormat: any;
   min = 0;

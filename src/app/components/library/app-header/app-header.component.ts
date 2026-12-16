@@ -19,9 +19,10 @@ import { ThemeSwitcherModule } from 'src/app/components/library/theme-switcher/t
 import { CustomReuseStrategy } from 'src/app/State-Management/custom-reuse-strategy';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: 'app-header.component.html',
-  styleUrls: ['./app-header.component.scss'],
+    selector: 'app-header',
+    templateUrl: 'app-header.component.html',
+    styleUrls: ['./app-header.component.scss'],
+    standalone: false
 })
 export class AppHeaderComponent implements OnInit {
   @Output()

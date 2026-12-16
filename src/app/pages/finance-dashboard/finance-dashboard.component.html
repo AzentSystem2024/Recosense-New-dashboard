@@ -413,7 +413,7 @@
             </div>
             <dx-chart
               [size]="insuranceAgeingChartSize"
-              palette="bright"
+              palette="Bright"
               [dataSource]="pieChartDatasource"
               (onInitialized)="onAgeingChartInitialized($event)"
               (dblclick)="onInsuranceAgeingChartDblClick()"
@@ -520,7 +520,7 @@
   [showTitle]="true"
   title="Select Insurance"
   [dragEnabled]="true"
-  [closeOnOutsideClick]="true"
+  [hideOnOutsideClick]="true"
 >
   <div *dxTemplate="let data of 'content'" class="popup-content">
     <dx-data-grid

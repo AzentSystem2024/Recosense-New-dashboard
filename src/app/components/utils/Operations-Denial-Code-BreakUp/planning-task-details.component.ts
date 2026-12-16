@@ -14,9 +14,10 @@ import { BrowserModule } from '@angular/platform-browser';
 import notify from 'devextreme/ui/notify';
 import { Location } from '@angular/common';
 @Component({
-  templateUrl: './planning-task-details.component.html',
-  styleUrls: ['./planning-task-details.component.scss'],
-  providers: [DataService],
+    templateUrl: './planning-task-details.component.html',
+    styleUrls: ['./planning-task-details.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class PlanningTaskDetailsComponent implements OnInit {
   loadIndicatorVisible = false;

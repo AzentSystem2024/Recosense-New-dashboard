@@ -42,22 +42,23 @@ import { DxTagBoxTypes } from 'devextreme-angular/ui/tag-box';
 import DataSource from 'devextreme/data/data_source';
 
 @Component({
-  selector: 'app-e&m-dashboard-page',
-  templateUrl: './e&m-dashboard-page.component.html',
-  styleUrls: ['./e&m-dashboard-page.component.scss'],
-  providers: [DataService],
-  animations: [
-    trigger('toggleRows', [
-      transition(':enter', [
-        style({ height: '0', opacity: 0 }),
-        animate('300ms ease-out', style({ height: '*', opacity: 1 })),
-      ]),
-      transition(':leave', [
-        style({ height: '*', opacity: 1 }),
-        animate('300ms ease-in', style({ height: '0', opacity: 0 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-e&m-dashboard-page',
+    templateUrl: './e&m-dashboard-page.component.html',
+    styleUrls: ['./e&m-dashboard-page.component.scss'],
+    providers: [DataService],
+    animations: [
+        trigger('toggleRows', [
+            transition(':enter', [
+                style({ height: '0', opacity: 0 }),
+                animate('300ms ease-out', style({ height: '*', opacity: 1 })),
+            ]),
+            transition(':leave', [
+                style({ height: '*', opacity: 1 }),
+                animate('300ms ease-in', style({ height: '0', opacity: 0 })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class EandMDashboardPageComponent implements OnInit, OnDestroy {
   @ViewChild('clinicianTagBox', { static: false }) clinicianTagBox: any;

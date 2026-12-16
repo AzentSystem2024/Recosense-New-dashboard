@@ -35,9 +35,10 @@ export interface SummaryColumnConfig {
 }
 
 @Component({
-  selector: 'app-popup-datagrid',
-  templateUrl: './popup-datagrid.component.html',
-  styleUrls: ['./popup-datagrid.component.scss'],
+    selector: 'app-popup-datagrid',
+    templateUrl: './popup-datagrid.component.html',
+    styleUrls: ['./popup-datagrid.component.scss'],
+    standalone: false
 })
 export class PopupDatagridComponent implements OnInit, OnChanges, OnDestroy {
   @ViewChild('dataGrid', { static: false }) dataGrid!: DxDataGridComponent;

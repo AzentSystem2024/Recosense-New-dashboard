@@ -16,10 +16,11 @@ import { Router } from '@angular/router';
 import { DxDataGridModule } from 'devextreme-angular';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'sales-map-card',
-  templateUrl: './sales-map-card.component.html',
-  styleUrls: ['./sales-map-card.component.scss'],
-  providers: [DataService],
+    selector: 'sales-map-card',
+    templateUrl: './sales-map-card.component.html',
+    styleUrls: ['./sales-map-card.component.scss'],
+    providers: [DataService],
+    standalone: false
 })
 export class SalesMapCardComponent implements OnInit {
   // loadIndicatorVisible = false;

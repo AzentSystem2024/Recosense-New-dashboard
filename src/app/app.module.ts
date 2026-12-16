@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { SingleCardModule } from './layouts';
@@ -21,31 +21,25 @@ import { ThemeService } from './services';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
 import { CustomReuseStrategy } from './State-Management/custom-reuse-strategy';
-@NgModule({
-  declarations: [AppComponent],
-  imports: [
-    BrowserModule,
-    SingleCardModule,
-    AppFooterModule,
-    ResetPasswordFormModule,
-    CreateAccountFormModule,
-    ChangePasswordFormModule,
-    LoginFormModule,
-    UnauthenticatedContentModule,
-    BrowserAnimationsModule,
-    PlanningTaskListModule,
-    PlanningTaskDetailsModule,
-    AnalyticsDashboardModule,
-    HttpClientModule,
-    AppRoutingModule,
-  ],
-  providers: [
-    AuthService,
-    ScreenService,
-    AppInfoService,
-    ThemeService,
-    { provide: RouteReuseStrategy, useClass: CustomReuseStrategy },
-  ],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [AppComponent],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        SingleCardModule,
+        AppFooterModule,
+        ResetPasswordFormModule,
+        CreateAccountFormModule,
+        ChangePasswordFormModule,
+        LoginFormModule,
+        UnauthenticatedContentModule,
+        BrowserAnimationsModule,
+        PlanningTaskListModule,
+        PlanningTaskDetailsModule,
+        AnalyticsDashboardModule,
+        AppRoutingModule], providers: [
+        AuthService,
+        ScreenService,
+        AppInfoService,
+        ThemeService,
+        { provide: RouteReuseStrategy, useClass: CustomReuseStrategy },
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule {}

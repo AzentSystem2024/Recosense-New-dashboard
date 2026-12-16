@@ -5,9 +5,10 @@ import { DataService } from 'src/app/services';
 import { Subscription } from 'rxjs';
 import { SharedService } from 'src/app/services/shared.service';
 @Component({
-  selector: 'opportunities-ticker',
-  templateUrl: 'opportunities-ticker.component.html',
-  styleUrls: ['./opportunities-ticker.component.scss'],
+    selector: 'opportunities-ticker',
+    templateUrl: 'opportunities-ticker.component.html',
+    styleUrls: ['./opportunities-ticker.component.scss'],
+    standalone: false
 })
 export class OpportunitiesTickerComponent implements OnInit, OnDestroy {
   private subscription: Subscription;

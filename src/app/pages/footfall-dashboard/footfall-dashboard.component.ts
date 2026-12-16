@@ -41,21 +41,22 @@ import { DataService } from 'src/app/services';
 import { firstValueFrom, forkJoin } from 'rxjs';
 
 @Component({
-  selector: 'app-footfall-dashboard',
-  templateUrl: './footfall-dashboard.component.html',
-  styleUrls: ['./footfall-dashboard.component.scss'],
-  animations: [
-    trigger('toggleRows', [
-      transition(':enter', [
-        style({ height: '0', opacity: 0 }),
-        animate('300ms ease-out', style({ height: '*', opacity: 1 })),
-      ]),
-      transition(':leave', [
-        style({ height: '*', opacity: 1 }),
-        animate('300ms ease-in', style({ height: '0', opacity: 0 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-footfall-dashboard',
+    templateUrl: './footfall-dashboard.component.html',
+    styleUrls: ['./footfall-dashboard.component.scss'],
+    animations: [
+        trigger('toggleRows', [
+            transition(':enter', [
+                style({ height: '0', opacity: 0 }),
+                animate('300ms ease-out', style({ height: '*', opacity: 1 })),
+            ]),
+            transition(':leave', [
+                style({ height: '*', opacity: 1 }),
+                animate('300ms ease-in', style({ height: '0', opacity: 0 })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class FootfallDashboardComponent implements OnInit, OnDestroy {
   @ViewChild('insuranceTagBox', { static: false }) insuranceTagBox: any;
